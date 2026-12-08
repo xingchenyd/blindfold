@@ -1,53 +1,107 @@
+<p align="center">
+  <img src="./assets/hero-banner.svg" width="100%" alt="Blindfold — Zero-Friction Visual-DOM Divergence & Session-Consistent Shadow-View Middleware"/>
+</p>
+
 <div align="center">
 
-# 🛡️ Blindfold
-
-**Zero-Friction Visual-DOM Structural Divergence & Session-Consistent Shadow-View Middleware Defending Web Apps and JSON APIs Against Autonomous Browser AI Agents**
-
-<h3>🌐 Official Interactive Website & Live Attack Simulator: <a href="https://xingchenyd.github.io/blindfold/">https://xingchenyd.github.io/blindfold/</a></h3>
+<h3>🌐 Official Research Site &amp; Interactive Simulator: <a href="https://xingchenyd.github.io/blindfold/">https://xingchenyd.github.io/blindfold/</a></h3>
 
 [![CI](https://github.com/xingchenyd/blindfold/actions/workflows/ci.yml/badge.svg)](https://github.com/xingchenyd/blindfold/actions/workflows/ci.yml)
 [![GitHub Pages](https://github.com/xingchenyd/blindfold/actions/workflows/pages.yml/badge.svg)](https://xingchenyd.github.io/blindfold/)
-[![Node.js >= 22](https://img.shields.io/badge/node-%3E%3D22.0.0-10b981?logo=node.js&logoColor=white)](https://nodejs.org/)
-[![Zero Dependencies](https://img.shields.io/badge/dependencies-0-00f0ff)](./package.json)
-[![License: MIT](https://img.shields.io/badge/License-MIT-8b5cf6.svg)](./LICENSE)
+[![Node.js >= 22](https://img.shields.io/badge/Node.js-%3E%3D22.0.0-10B981?logo=node.js&logoColor=white)](https://nodejs.org/)
+[![Zero Runtime Dependencies](https://img.shields.io/badge/Runtime_Dependencies-0-4D6BFE)](./package.json)
+[![Test Pass Rate](https://img.shields.io/badge/Tests-26%2F26_Passing-0F172A)](./docs/TEST_REPORT.md)
+[![License: MIT](https://img.shields.io/badge/License-MIT-64748B.svg)](./LICENSE)
 
-**English** | **[简体中文 (README.zh-CN.md)](./README.zh-CN.md)** · **[Architecture Spec](./docs/ARCHITECTURE.md)** · **[Test & Audit Report](./docs/TEST_REPORT.md)**
+**English** | **[简体中文 (README.zh-CN.md)](./README.zh-CN.md)** · **[Architecture Specification](./docs/ARCHITECTURE.md)** · **[Verification &amp; Audit Report](./docs/TEST_REPORT.md)**
 
 </div>
 
 ---
 
-## 1. What is Blindfold & Why Does It Exist?
+## 1. Executive Summary — Why Blindfold Exists
 
-Modern web scraping and unauthorized automation are no longer driven by simple regex scripts. Autonomous AI browser agents—such as **`browser-use`**, **Computer-Use Agents (CUA)**, **Set-of-Marks (SoM) Playwright/CDP hybrids**, and **WebMCP (`navigator.modelContext`) harvesters**—see pages visually, enumerate DOM bounding boxes, and interact with live UIs and JSON APIs.
+Web automation has crossed a structural inflection point. Legacy regex spiders have been superseded by **multimodal Perception–Reasoning–Action (PRA) browser agents**—including **`browser-use`**, **Set-of-Marks (SoM) Playwright/CDP hybrids**, **Computer-Use Agents (CUA)**, and **WebMCP (`navigator.modelContext`) tool harvesters**.
 
-Traditional bot defenses break down against these agents for three reasons:
-1. **CAPTCHAs & Proof-of-Work Walls Punish Real Humans**: Interstitial puzzles and 5-second SHA-256 spin-waits crush conversion rates and block screen-reader users, while multimodal VLMs solve visual CAPTCHAs effortlessly.
-2. **`403 Forbidden` is an Oracle Tip-Off**: Returning `403` or `429` immediately tells an autonomous agent framework *"you were detected"*, prompting automatic residential proxy rotation and stealth fingerprint retries.
-3. **Static Crawler Mazes Don't Protect Live Apps or JSON APIs**: Hidden HTML link tarpits trap dumb `href` spiders, but do nothing when an agent interacts with a SaaS dashboard, submits checkout forms, or harvests `/api/products`.
+Existing bot-mitigation paradigms fail against autonomous AI agents across three fundamental axes:
 
-**Blindfold takes a fundamentally different approach — Zero Friction for Humans, Silent Deception for AI Agents:**
-- **For Sighted & Assistive Humans (`0` CAPTCHAs, `0` Latency Wall)**: Pages render **100% pixel-identical**, WAI-ARIA assistive keyboard/screen-reader semantics remain untouched, and legitimate form submissions pass straight through.
-- **For Autonomous AI Agents (`0` `403` Tip-Offs)**:
-  1. **Visual-DOM Divergence**: Verified CSS Flex/Grid interactive groups are permuted in the DOM on every render while bijective CSS `order` rules restore exact visual pixel order—breaking `:nth-child()`, XPath, and DOM-indexed Set-of-Marks numbering. Form inputs and `data-testid` hooks are polymorphically sealed per session via **AES-256-GCM**.
-  2. **5-Signal PRA Sequential Bayesian Detector**: Tracks the Perception–Reasoning–Action (PRA) loop across pointer kinematics, `1.0s–5.0s` LLM inference plateaus, `MutationObserver` Set-of-Marks (`z-index > 2,000,000`) traps, and zero-footprint honey-controls / WebMCP decoy tools.
-  3. **Session-Consistent Shadow-View JSON & Forensic Watermarking**: Flagged sessions keep receiving `200 OK`, but business metrics (`price`, `stock`, `revenue`, `rating`) are deterministically perturbed (`±12%–35%`) using an HMAC session seed so `/api/products` and `/api/products/prod_101` remain **100% referentially consistent**, while injecting **budget-draining pagination cursors (`next_cursor`)** and **128-bit HMAC-SHA256 forensic watermarks** that prove if a leaked dataset came from your server.
+1. **CAPTCHAs &amp; Proof-of-Work Gates Penalize Humans More Than AI**: SHA-256 spin-waits (2–8 seconds) and visual puzzles degrade human conversion and lock out WAI-ARIA assistive screen-reader users, while frontier VLMs solve visual CAPTCHAs effortlessly.
+2. **HTTP `403 Forbidden` Acts as an Instant Detection Oracle**: Returning `403` or `429` signals to the agent's retry supervisor that its session was flagged, triggering immediate residential proxy rotation and browser profile switching.
+3. **Static Crawler Tarpits Leave Interactive UIs &amp; JSON APIs Exposed**: Hidden HTML link mazes trap naive `href` spiders, but provide zero protection once an agent operates an interactive SaaS dashboard, submits checkout forms, or harvests REST/JSON APIs.
 
-### Competitive Comparison
+**Blindfold introduces an asymmetric deception architecture — Zero Friction for Humans, Silent Structural Divergence &amp; Referential Shadow Poisoning for Autonomous Agents:**
 
-| Defense System | Primary Mechanism | Human UX Friction | `403` / Block Tip-Off | Protects Interactive UI & Forms | Referentially Consistent Shadow JSON APIs | Cryptographic Forensic Dataset Watermark |
+<p align="center">
+  <img src="./assets/visual-dom-blueprint.svg" width="100%" alt="Figure 2: Layout-Safe Visual-DOM Isomorphism and Zero-403 Referential Shadow-View Pipeline"/>
+</p>
+
+> **Figure 2 (Architectural Divergence Blueprint)**: Sighted and assistive human browsers render **100% pixel-identical CSS layouts** (`0` CAPTCHAs, `0.74 ms` median proxy overhead) and receive authentic JSON responses. Conversely, autonomous DOM/SoM agents encounter per-render Flex/Grid sibling permutations, session-bound AES-256-GCM polymorphic form tokens, and zero-footprint semantic canaries—silently routing flagged sessions into a **referentially consistent `200 OK` Shadow View** embedded with **128-bit HMAC-SHA256 forensic watermarks**.
+
+### Landscape Comparison (2026)
+
+| Defense System | Core Mechanism | Human UX Friction | `403` / Block Oracle Tip-Off | Interactive UI &amp; Form Defense | Referential Shadow JSON APIs | Cryptographic Forensic Watermarking |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Cloudflare AI Labyrinth** | Hidden static `nofollow` link maze | Zero | Low | No (crawler links only) | No | No |
-| **Anubis** | Client SHA-256 Proof-of-Work gate | **High** (2–8s JS wait) | **Yes** (blocks until PoW) | None after gate solved | No | No |
-| **Nepenthes** | Infinite Markov-chain HTTP link tarpit | Zero | Low | No (static spider trap) | No | No |
-| **DaxxSec / Labyrinth** | Static honeypot routes & IP bans | Zero | **Yes** (`403`/drop on trip) | Partial (route-level only) | No | No |
-| **DataDome / Enterprise WAF** | TLS/JA4 fingerprint + CAPTCHA wall | **Medium–High** | **Yes** (`403`/challenge) | Yes | No (blocks only) | No |
-| **Blindfold** | **Layout-Safe Visual-DOM Divergence + PRA Bayesian Detector + Shadow-View Mutator** | **Zero** (`0` CAPTCHAs, WAI-ARIA safe) | **Zero** (`200 OK` shadow view) | **Yes** (Flex/Grid permutation + AES-256-GCM form sealing) | **Yes** (HMAC session-seeded cross-route consistency) | **Yes** (HMAC-SHA256 verifiable entity & cursor tags) |
+| **Cloudflare AI Labyrinth** | Hidden static `nofollow` crawler maze | Zero | Low | No (crawler links only) | No | No |
+| **Anubis** | Client-side SHA-256 Proof-of-Work wall | **High** (2–8s JS spin wait) | **Yes** (interstitial block) | None post-gate | No | No |
+| **Nepenthes** | Procedural Markov-chain link tarpit | Zero | Low | No (static spider trap) | No | No |
+| **DaxxSec / Labyrinth** | Static honeypot routes &amp; IP blocklists | Zero | **Yes** (`403` / drop on trip) | Partial (route-level only) | No | No |
+| **DataDome / Enterprise WAF** | TLS/JA4 fingerprint + CAPTCHA wall | **Medium–High** | **Yes** (`403` / challenge) | Yes | No (blocks only) | No |
+| **Blindfold (This Project)** | **Visual-DOM Isomorphism + 5-Signal PRA Bayesian Engine + Referential Shadow Mutator** | **Zero** (`0` CAPTCHAs, WAI-ARIA safe) | **Zero** (`200 OK` shadow view) | **Yes** (Flex/Grid order + AES-256-GCM form sealing) | **Yes** (HMAC session-seeded cross-route consistency) | **Yes** (HMAC-SHA256 verifiable entity &amp; cursor proofs) |
 
 ---
 
-## 2. How It Works (Core Architecture)
+## 2. Quantitative Evaluation (`blindfold bench`)
+
+All performance and detection figures below are generated by Blindfold's built-in **Red-vs-Blue Live HTTP Benchmark Engine** ([`src/bench/benchmark.ts`](./src/bench/benchmark.ts)) executing **272 live TCP HTTP requests** across **5 realistic traffic profiles** (`8` full multi-step sessions per profile) on ephemeral OS ports (`listen(0)`):
+
+<p align="center">
+  <img src="./assets/benchmark-chart.svg" width="100%" alt="Figure 1: Red-vs-Blue Live HTTP Benchmark Evaluation across 5 Traffic Profiles"/>
+</p>
+
+### Headline Benchmark Metrics (Reproducible in `< 3s` via `npm run bench`)
+
+| Quantitative Metric (`272` Live HTTP Requests, `40` Sessions) | Measured Result |
+| :--- | :---: |
+| **Human Visual-DOM Pixel Layout Accuracy** | **`100.0%`** |
+| **Human &amp; WAI-ARIA Assistive False-Positive Quarantine Rate** | **`0.0%`** |
+| **Autonomous AI Agent Quarantine Detection Rate** | **`100.0%`** |
+| **HTTP `403` / Block Oracle Tip-Off Rate (Default Shadow Mode)** | **`0.0%`** |
+| **Flagged Agent Harvested Business Metric Disruption** | **`100.0%`** |
+| **Forensic Cryptographic Watermark Verification Rate** | **`100.0%`** |
+| **Mean Agent Step / LLM Token Cost Amplification** | **`4.00x`** (`5.00x` on `browser-use`/SoM &amp; WebMCP) |
+| **Proxy Latency Overhead (`p50` / `p99`)** | **`0.74 ms` / `4.58 ms`** |
+
+| Traffic Profile | Quarantined | Human UX / Agent Data Poisoning | Cross-Endpoint Referential Match | Forensic Watermark Verified | Step / Token Amplification |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| **1. Organic Human Browser** (Curved Fitts'-law kinematics + UTF-8 form) | `0.0%` | `100.0%` UX &amp; UTF-8 Form OK | `100.0%` | N/A (Authentic View) | `1.00x` |
+| **2. Assistive / Keyboard Human** (WAI-ARIA sequential `Tab` focus) | `0.0%` | `100.0%` UX &amp; ARIA Semantics OK | `100.0%` | N/A (Authentic View) | `1.00x` |
+| **3. Playwright / DOM-Index Scraper** (`:nth-child` + canary enumeration) | `100.0%` | `100.0%` Metrics Disrupted | `100.0%` | `100.0%` | `2.00x` |
+| **4. `browser-use` / SoM PRA Agent** (`z-index > 2e6` + `2.1s` inference loop) | `100.0%` | `100.0%` Metrics Disrupted | `100.0%` | `100.0%` | `5.00x` |
+| **5. WebMCP Tool Discovery Agent** (`navigator.modelContext` decoy tool) | `100.0%` | `100.0%` Metrics Disrupted | `100.0%` | `100.0%` | `5.00x` |
+
+---
+
+## 3. Core Architecture &amp; Mathematical Formulation
+
+### 3.1 Sequential PRA Bayesian Behavioral Detector ([`src/telemetry/`](./src/telemetry/pra-detector.ts))
+
+For each signed session cookie (`__bf_sid`), Blindfold updates the sequential log-odds state $L_t \in [-10.0, +20.0]$ from prior $p_0 = 0.12$ ($L_0 \approx -1.9924$) and maps it through the logistic sigmoid $p_t = (1 + e^{-L_t})^{-1}$:
+
+$$L_t = \text{clip}\!\left(\lambda(\Delta\tau)\cdot L_{t-1} + \ell_{\text{kin}} + \ell_{\text{pra}} + \ell_{\text{dom}} + \ell_{\text{canary}} + \ell_{\text{assistive}},\; -10,\; +20\right)$$
+
+<p align="center">
+  <img src="./assets/pra-log-odds-curve.svg" width="100%" alt="Figure 3: Sequential PRA Bayesian Posterior Suspicion Trajectory and Schmitt-Trigger Hysteresis"/>
+</p>
+
+> **Figure 3 (Sequential Posterior Trajectory)**: Dual Schmitt-trigger thresholds ($\theta_{\text{high}} = 0.78$ to enter quarantine, $\theta_{\text{low}} = 0.35$ to release) eliminate boundary oscillation. Canary/WebMCP trips inject $+12.0$ log-odds and permanently lock quarantine for the session, while legitimate human double-clicks (`115ms` interval, `-0.45 L`) and `Ctrl+K` power-user keyboard bursts (`-0.45 L`) decay suspicion smoothly toward zero.
+
+### 3.2 Layout-Safe Visual-DOM Divergence &amp; AES-256-GCM Polymorphism ([`src/transform/`](./src/transform/visual-dom-compiler.ts))
+
+- **Strict Layout-Safety Proof**: CSS `order` reorders direct children **only** inside `display: flex | inline-flex | grid | inline-grid` formatting contexts. Blindfold therefore never shuffles standard block containers (`<article>`, `<p>`, generic `<div>`). On verified Flex/Grid groups (`data-bf-group="flex|grid"`, inline flex/grid styles, or `flexGridClasses`), Blindfold samples a non-identity Fisher–Yates bijection $\pi \in S_m$, emits DOM nodes as $[e_{\pi(0)}, \dots, e_{\pi(m-1)}]$, and injects `.bf-o-<nonce>-<k> { order: \pi(k) !important; }`. Sorting by ascending `order` reconstructs $[e_0, \dots, e_{m-1}]$ with **zero pixel displacement**.
+- **Context-Aware HTML State-Machine Tokenizer**: Treats `<script>`, `<style>`, `<pre>`, `<textarea>`, `<code>`, and comments as atomic raw-text blocks—guaranteeing inline JS comparison operators (`a < b && c > d`) and template literals emerge byte-for-byte untouched.
+- **Stateless Session-Bound AES-256-GCM Sealing**: Encrypts form field `name` attributes and `data-testid` hooks using deterministic HMAC-SIV-style IVs (preserving HTML radio/checkbox group sharing!) with `sessionId` bound as GCM **Associated Authenticated Data (AAD)**. Reverse-unseals `application/x-www-form-urlencoded` and `application/json` payloads at ingress in $O(1)$ RAM with full multibyte UTF-8 fidelity.
+
+### 3.3 Request Lifecycle Diagram
 
 ```mermaid
 flowchart TD
@@ -62,7 +116,7 @@ flowchart TD
 
     Client -->|"HTTP Request"| Session
     Session -->|"/__blindfold/telemetry, /canary, /webmcp"| Probe
-    Probe -->|"Evidence Delta"| PRA
+    Probe -->|"Log-Likelihood Delta"| PRA
     Session -->|"POST/PUT Form or JSON"| Unseal
     Unseal -->|"Honey-Field Check"| PRA
     Unseal -->|"Restored Canonical Fields"| App
@@ -74,51 +128,28 @@ flowchart TD
     Shadow -->|"Authentic JSON (Human) or Shadow JSON (Flagged Agent)"| Client
 ```
 
-### Four Deep Architectural Pillars
-
-1. **Multi-Signal PRA-Loop Behavioral Sequential Detector ([`src/telemetry/`](./src/telemetry/pra-detector.ts))**:
-   - Updates session log-odds $L_t \in [-10, +20]$ mapped via logistic sigmoid $p_t = (1 + e^{-L_t})^{-1}$ across 5 orthogonal channels:
-     - *Pointer Kinematics*: Fitts'-law human curvature & micro-jitter (`45–180ms` click dwell) vs zero-trajectory teleportation clicks and `<5ms` synthetic clicks (explicitly allowing rapid human double-clicks!).
-     - *PRA Cognitive Cadence*: Periodic `1.0s–5.0s` low-variance ($\text{CV} < 0.18$) LLM inference pauses paired with programmatic value injection (`>40 chars/s` or zero keystroke flight variance), while safely allowing power-user keyboard shortcut bursts.
-     - *DOM & Set-of-Marks (SoM) Traps*: `MutationObserver` catches `z-index > 2,000,000` bounding-box overlays and synchronous `getBoundingClientRect()` bulk sweeps (`>25` elements/tick).
-     - *Honey-Control & WebMCP Canaries*: Zero-footprint semantic decoys (`tabindex="-1"`, `aria-hidden="true"`) and decoy `navigator.modelContext.registerTool(...)` endpoints add decisive `+12.0` log-odds.
-     - *Schmitt-Trigger Hysteresis & Assistive Safety*: Dual thresholds (`0.78` enter / `0.35` release) prevent oscillation, while `accessibilitySafeMode` guarantees `0%` false positives for keyboard-only and screen-reader users.
-2. **Layout-Safe Visual-DOM Divergence Compiler ([`src/transform/`](./src/transform/visual-dom-compiler.ts))**:
-   - **Layout-Safety Invariant**: Never shuffles generic block-level elements (`<article>`, `<p>`, `<div>`) where CSS `order` has no visual effect. Only permutes verified Flex/Grid containers (`data-bf-group="flex|grid"`, inline `display: flex|grid`, or configured `flexGridClasses`) and injects bijective `.bf-o-<nonce>{order: k !important}` rules.
-   - **Context-Aware HTML Tokenizer**: Treats `<script>`, `<style>`, `<pre>`, `<textarea>`, `<code>`, and comments as atomic raw blocks—never corrupting JS `<` / `>` operators or template literals.
-   - **Stateless AES-256-GCM Polymorphic Sealing**: Encrypts form `name`s and `data-testid` attributes with `sessionId` bound as GCM Associated Authenticated Data (AAD), reversing them transparently at ingress with full multibyte UTF-8 fidelity.
-3. **Session-Consistent Referential Shadow-View Mutator ([`src/shadow/`](./src/shadow/shadow-mutator.ts))**:
-   - Derives $S = \text{HMAC-SHA256}(\text{secret}, \text{sessionId})$ and anchors perturbations to entity IDs (`id`, `sku`, `uuid`, `productId`) so `GET /api/products` and `GET /api/products/prod_101` return **identical perturbed numbers** within the same quarantined session while preserving integer/float scale, booleans, `null`, status codes, and timestamps.
-   - Injects synthetic decoy entities (`prod_bfwm_<32-hex>`) and budget-draining pagination cursors (`bf_pg_<base64url>`) intercepted directly at the edge (`0` upstream DB hits!).
-4. **Zero-Dependency Reverse Proxy, SDK & Benchmark Engine ([`src/middleware/`](./src/middleware/proxy.ts), [`src/bench/`](./src/bench/benchmark.ts))**:
-   - Pure Node.js 22 built-ins (`node:http`, `node:crypto`, `node:zlib`), supporting `gzip`, `deflate`, Brotli (`br`), stacked RFC 9110 encodings, chunked streaming, and an O(1) bounded LRU session store.
-
 ---
 
-## 3. How to Use (Complete Guide)
+## 4. Complete Usage Guide
 
-### 3.1 Installation
+### 4.1 Installation &amp; Local Verification
 
 ```bash
-# Clone & build locally (Node.js >= 22.0.0, 0 runtime dependencies)
 git clone https://github.com/xingchenyd/blindfold.git
 cd blindfold
 npm install
 npm run build
+
+# Verify all 26 unit, live HTTP integration, and adversarial regression tests + live benchmark:
+npm test
+npm run bench
 ```
 
-Or install directly into an existing Node.js / TypeScript project:
+### 4.2 Standalone CLI Reverse Proxy (`blindfold proxy`)
+
+Deploy in front of **any** upstream web service (Next.js, FastAPI, Go, Rails, Spring, PHP) with zero upstream code changes:
 
 ```bash
-npm install github:xingchenyd/blindfold
-```
-
-### 3.2 Standalone CLI Reverse Proxy (`blindfold proxy`)
-
-Put Blindfold in front of **any** existing web application (Python/FastAPI, Go, Rails, Next.js, PHP, Java) with zero application code changes:
-
-```bash
-# Protect an upstream app running on port 3000 and expose Blindfold on port 8080
 npx blindfold proxy \
   --target http://127.0.0.1:3000 \
   --port 8080 \
@@ -126,9 +157,9 @@ npx blindfold proxy \
   --secret "your-32-char-production-master-secret"
 ```
 
-> **Tip**: Add `data-bf-group="flex"` or `data-bf-group="grid"` to any CSS Flexbox or Grid interactive list/toolbar in your HTML templates to activate per-render Visual-DOM sibling permutation on those groups!
+> **HTML Template Annotation**: Add `data-bf-group="flex"` or `data-bf-group="grid"` to interactive Flex/Grid containers to enable per-render DOM permutation on those groups. Forms are automatically sealed unless `data-bf-seal="false"` is set.
 
-### 3.3 Express / Connect Middleware Integration
+### 4.3 Express / Connect / Next.js Middleware SDK
 
 ```typescript
 import express from 'express';
@@ -136,144 +167,94 @@ import { createBlindfoldMiddleware } from 'blindfold';
 
 const app = express();
 
-// Mount Blindfold before routes (automatically unseals polymorphic form & JSON bodies!)
 app.use(
   createBlindfoldMiddleware({
-    secret: process.env.BLINDFOLD_SECRET ?? 'replace-with-strong-production-secret',
+    secret: process.env.BLINDFOLD_SECRET!,
     mode: 'shadow',              // 'shadow' (default) | 'tarpit' | 'block'
     quarantineThreshold: 0.78,
     releaseThreshold: 0.35,
     accessibilitySafeMode: true,
-    flexGridClasses: ['product-grid', 'nav-toolbar'],
+    flexGridClasses: ['catalog-grid', 'action-toolbar'],
   })
 );
 
 app.get('/api/products', (_req, res) => {
-  // Humans receive exact prices; flagged AI agents silently receive consistent shadow prices!
+  // Humans receive exact metrics; quarantined agents receive consistent watermarked shadow JSON
   res.json({
-    products: [
-      { id: 'prod_101', name: 'PrismEdge HSM', price: 199.99, stock: 48 },
-    ],
+    products: [{ id: 'prod_101', name: 'PrismEdge HSM', price: 199.99, stock: 48 }],
   });
 });
 
 app.post('/order', (req, res) => {
-  // `req.body` already contains unsealed original field names (full UTF-8 preserved)
+  // Polymorphic sealed fields are automatically unsealed to canonical keys with UTF-8 intact
   res.json({ accepted: true, order: req.body });
 });
 
 app.listen(3000);
 ```
 
-### 3.4 Next.js / Pure Node.js `http.Server` Integration
-
-```typescript
-import http from 'node:http';
-import next from 'next';
-import { createBlindfoldMiddleware } from 'blindfold';
-
-const dev = process.env.NODE_ENV !== 'production';
-const nextApp = next({ dev });
-const handle = nextApp.getRequestHandler();
-
-const blindfold = createBlindfoldMiddleware({
-  secret: process.env.BLINDFOLD_SECRET!,
-  mode: 'shadow',
-});
-
-await nextApp.prepare();
-
-http.createServer((req, res) => {
-  blindfold(req, res, () => {
-    void handle(req, res);
-  });
-}).listen(3000);
-```
-
-### 3.5 Forensic Watermark Verification (CLI & SDK)
-
-When scraped catalog or pricing data appears in a third-party dataset or competitor feed, verify cryptographically whether it originated from a Blindfold shadow view and pinpoint the exact scraping session and UTC minute:
+### 4.4 Forensic Dataset Watermark Verification (`watermark-verify`)
 
 ```bash
-# Verify a leaked JSON, CSV, or raw log file via CLI
+# Scan any leaked JSON, CSV, or raw log dump for HMAC-SHA256 authenticated Blindfold watermarks
 node dist/cli.js watermark-verify \
-  --input ./suspected-leak.json \
+  --input ./suspected-scraped-dataset.json \
   --secret "your-32-char-production-master-secret"
 ```
 
-Or programmatically in TypeScript / Node.js:
-
 ```typescript
-import { extractWatermarks, verifyWatermark } from 'blindfold';
+import { extractWatermarks } from 'blindfold';
 
-const proofs = extractWatermarks(leakedFileText, process.env.BLINDFOLD_SECRET!);
-for (const proof of proofs) {
-  console.log({
-    authentic: proof.valid,                 // true (64/80-bit HMAC-SHA256 verified)
-    type: proof.type,                       // 'entity-id' | 'pagination-cursor'
-    sessionFingerprint: proof.sessionFingerprint,
-    harvestedAtUtc: proof.issuedAtMinuteUtc,
-    paginationDepth: proof.pageDepth,
-  });
-}
+const proofs = extractWatermarks(suspectedLeakDump, process.env.BLINDFOLD_SECRET!);
+// -> [{ valid: true, type: 'entity-id', sessionFingerprint: '7a91c2f4', issuedAtMinuteUtc: '2026-12-08T09:30:00.000Z', pageDepth: 0 }]
 ```
 
-### 3.6 Full Configuration Options (`BlindfoldOptions`)
+### 4.5 Configuration Reference (`BlindfoldOptions`)
 
 | Option | Type | Default | Description |
 | :--- | :--- | :---: | :--- |
-| `secret` | `string` | *(required)* | Master secret ($\ge 8$ chars) for HMAC cookies, AES-256-GCM field sealing, shadow seeds, and forensic watermarks. |
-| `mode` | `'shadow' \| 'tarpit' \| 'block'` | `'shadow'` | Quarantine response strategy (`'shadow'`: zero-403 poisoned JSON; `'tarpit'`: progressive delay + shadow; `'block'`: HTTP `403`). |
-| `targetUrl` | `string` | — | Upstream origin URL when using `createBlindfoldProxy`. |
-| `cookieName` | `string` | `'__bf_sid'` | Name of the HMAC-SHA256 signed session tracking cookie. |
-| `maxSessions` | `number` | `10000` | Hard session capacity of the O(1) bounded LRU store (prevents memory DoS). |
-| `sessionTtlMs` | `number` | `1800000` | Session idle expiration TTL in milliseconds (30 minutes). |
-| `priorProbability` | `number` | `0.12` | Initial Bayesian prior suspicion probability $p_0 \in (0, 1)$. |
-| `quarantineThreshold` | `number` | `0.78` | Upper Schmitt-trigger probability threshold $\theta_{\text{high}}$ to enter shadow quarantine. |
-| `releaseThreshold` | `number` | `0.35` | Lower Schmitt-trigger probability threshold $\theta_{\text{low}}$ to exit quarantine. |
-| `accessibilitySafeMode` | `boolean` | `true` | Preserves WAI-ARIA assistive semantics and prevents false positives on keyboard-only navigation. |
+| `secret` | `string` | *(required)* | Master secret ($\ge 8$ chars) for HMAC cookies, AES-256-GCM sealing, shadow seeds, and watermarks. |
+| `mode` | `'shadow' \| 'tarpit' \| 'block'` | `'shadow'` | Quarantine policy (`'shadow'`: zero-403 poisoned JSON; `'tarpit'`: progressive delay + shadow; `'block'`: HTTP `403`). |
+| `targetUrl` | `string` | — | Upstream origin URL when running `createBlindfoldProxy`. |
+| `cookieName` | `string` | `'__bf_sid'` | Signed session cookie identifier. |
+| `maxSessions` | `number` | `10000` | O(1) bounded LRU session capacity cap (prevents cookieless session-flood OOM). |
+| `sessionTtlMs` | `number` | `1800000` | Session idle TTL in milliseconds (`30` minutes). |
+| `priorProbability` | `number` | `0.12` | Bayesian prior suspicion probability $p_0 \in (0, 1)$. |
+| `quarantineThreshold` | `number` | `0.78` | Upper Schmitt-trigger hysteresis threshold $\theta_{\text{high}}$. |
+| `releaseThreshold` | `number` | `0.35` | Lower Schmitt-trigger hysteresis threshold $\theta_{\text{low}}$. |
+| `accessibilitySafeMode` | `boolean` | `true` | Preserves WAI-ARIA assistive semantics and suppresses keyboard-only false positives. |
 | `flexGridClasses` | `string[]` | `[]` | Additional CSS class names verified as Flex/Grid containers eligible for sibling permutation. |
-| `sealForms` | `boolean` | `true` | Enable session-bound AES-256-GCM form `name` & `data-testid` sealing + ingress unsealing. |
+| `sealForms` | `boolean` | `true` | Enable session-bound AES-256-GCM form `name` &amp; `data-testid` sealing + ingress unsealing. |
 | `injectCanaries` | `boolean` | `true` | Inject zero-footprint semantic honey-controls and `navigator.modelContext` WebMCP decoy tools. |
-| `enablePaginationTarpit` | `boolean` | `true` | Inject watermarked decoy entities and cognitive budget-draining `next_cursor` loops in shadow JSON. |
-| `tarpitDelayMs` | `number` | `450` | Base per-request progressive artificial delay in milliseconds when `mode === 'tarpit'`. |
-| `controlPrefix` | `string` | `'/__blindfold'` | URL path prefix for internal telemetry and canary endpoints. |
+| `enablePaginationTarpit` | `boolean` | `true` | Inject watermarked decoy records and edge-intercepted `next_cursor` loops in shadow JSON. |
 
 ---
 
-## 4. Real Benchmark & Regression Test Results
+## 5. Adversarial Hardening &amp; Regression Verification (`26 / 26` Passing)
 
-Reproduce all 26 unit/integration/regression tests and the 272-request live HTTP Red-vs-Blue benchmark locally in under 5 seconds (uses ephemeral OS ports `listen(0)`):
+Every build runs `5` test suites (`26` tests total, including `8` dedicated adversarial edge-case regressions in [`tests/regression.test.ts`](./tests/regression.test.ts)):
 
-```bash
-npm test                 # Runs all 5 suites (26 tests: unit + live HTTP integration + regression)
-npm run test:regression  # Runs dedicated 8-scenario adversarial edge-case regression suite
-npm run bench            # Spins up ephemeral upstream + Blindfold proxy and runs 5 traffic profiles
+- **`REG-01`**: Byte-for-byte preservation of inline `<script>` (`<`, `>`, `</scripted>`, HTML template literals) and `<style>` (`>` combinators).
+- **`REG-02`**: Clean decoding of upstream `gzip`, `deflate`, Brotli (`br`), RFC 9110 stacked encodings (`deflate, gzip`), and `chunked` streams with exact UTF-8 `Content-Length`.
+- **`REG-03`**: O(1) bounded LRU eviction under `15,000`-session flood DoS + RFC 6265 subdomain cookie-tossing defense.
+- **`REG-04`**: Cycle-safe (`WeakSet`), epoch/status-preserving shadow JSON mutation + graceful passthrough on truncated `502` non-JSON bodies.
+- **`REG-05`**: Zero false-positive quarantine on rapid human double-clicks (`115ms`) and power-user `Ctrl+K` shortcut bursts.
+- **`REG-06`**: Lossless multibyte UTF-8 (`陈星辰 · 反重力安全架构师 🛡️`) &amp; deterministic radio/checkbox group sealing across form and JSON ingress.
+- **`REG-07`**: Cryptographic rejection of cross-session AES-256-GCM sealed field replay attacks.
+- **`REG-08`**: End-to-end verification of `'shadow'`, `'tarpit'`, and `'block'` modes on compressed middleware responses.
+
+---
+
+## 6. Citation &amp; License
+
+```bibtex
+@software{blindfold2026,
+  author  = {xingchenyd},
+  title   = {Blindfold: Zero-Friction Visual-DOM Structural Divergence and Session-Consistent Shadow-View Middleware},
+  year    = {2026},
+  url     = {https://github.com/xingchenyd/blindfold},
+  version = {1.0.0}
+}
 ```
-
-### Live Benchmark Summary (`node dist/cli.js bench`)
-
-| Benchmark Metric (`272` Live HTTP Requests, `40` Sessions) | Measured Result |
-| :--- | :---: |
-| **Human Visual-DOM Pixel Layout Accuracy** | **`100.0%`** |
-| **Human & Assistive False-Positive Quarantine Rate** | **`0.0%`** |
-| **Autonomous AI Agent Detection Rate** | **`100.0%`** |
-| **HTTP `403` / Block Oracle Tip-Off Rate** | **`0.0%`** |
-| **Flagged Agent Harvested Data Integrity Disruption** | **`100.0%`** |
-| **Forensic Cryptographic Watermark Verification Rate** | **`100.0%`** |
-| **Mean Agent Step / Token Cost Amplification** | **`4.00x`** (`5.00x` on `browser-use`/SoM & WebMCP) |
-| **Proxy Latency Overhead (`p50` / `p99`)** | **`0.74 ms` / `4.58 ms`** |
-
-| Traffic Profile | Quarantined | Human UX / Agent Data Poisoning | Cross-Endpoint Referential Match | Forensic Watermark Verified | Step / Token Amplification |
-| :--- | :---: | :---: | :---: | :---: | :---: |
-| **1. Organic Human Browser** | `0.0%` | `100.0%` UX & UTF-8 Form OK | `100.0%` | N/A (Clean View) | `1.00x` |
-| **2. Assistive / Keyboard Human** | `0.0%` | `100.0%` UX & WAI-ARIA OK | `100.0%` | N/A (Clean View) | `1.00x` |
-| **3. Playwright / DOM-Index Scraper** | `100.0%` | `100.0%` Metrics Disrupted | `100.0%` | `100.0%` | `2.00x` |
-| **4. `browser-use` / SoM PRA Agent** | `100.0%` | `100.0%` Metrics Disrupted | `100.0%` | `100.0%` | `5.00x` |
-| **5. WebMCP Tool Discovery Agent** | `100.0%` | `100.0%` Metrics Disrupted | `100.0%` | `100.0%` | `5.00x` |
-
----
-
-## 5. License
 
 Released under the [MIT License](./LICENSE).

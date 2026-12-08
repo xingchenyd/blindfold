@@ -1,0 +1,149 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 480" width="1200" height="480" role="img" aria-label="Visual-DOM Structural Divergence and Shadow-View Blueprint">
+  <defs>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#4D6BFE"/>
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#10B981"/>
+    </marker>
+    <marker id="arrowRose" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#F43F5E"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="480" rx="14" fill="#FFFFFF"/>
+  <rect x="0.75" y="0.75" width="1198.5" height="478.5" rx="13.25" fill="none" stroke="#CBD5E1" stroke-width="1.5"/>
+
+  <text x="36" y="36" fill="#0F172A" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="19" font-weight="800" letter-spacing="-0.3">
+    Figure 2 &#xB7; Layout-Safe Visual-DOM Isomorphism &amp; Zero-403 Referential Shadow-View Pipeline
+  </text>
+  <text x="36" y="57" fill="#64748B" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5">
+    Bijective CSS <tspan font-family="'JetBrains Mono', 'Cascadia Code', Consolas, 'Courier New', monospace" fill="#0F172A">order: &#x3C0;(k)</tspan> preserves exact human pixel geometry on verified Flex/Grid groups while blinding DOM, XPath, &amp; Set-of-Marks scrapers
+  </text>
+
+  <!-- LEFT COLUMN: Human Browser Pixel Viewport (x=32..382) -->
+  <g transform="translate(32, 82)">
+    <rect x="0" y="0" width="352" height="366" rx="12" fill="#F8FAFC" stroke="#10B981" stroke-opacity="0.55" stroke-width="1.5"/>
+    <rect x="0" y="0" width="352" height="40" rx="12" fill="#ECFDF5"/>
+    <circle cx="20" cy="20" r="5" fill="#10B981"/>
+    <text x="34" y="25" fill="#065F46" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="800">1. Human Browser Pixel Viewport</text>
+    <text x="270" y="24" fill="#059669" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, 'Courier New', monospace" font-size="10.5" font-weight="700">0 FRICTION</text>
+
+    <text x="18" y="64" fill="#475569" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600">Rendered Visual Sequence (CSS Flex/Grid Sorted):</text>
+
+    <!-- 3 Visual Action Controls in Natural Order 1 -> 2 -> 3 -->
+    <g transform="translate(18, 78)">
+      <rect x="0" y="0" width="98" height="58" rx="8" fill="#FFFFFF" stroke="#10B981" stroke-width="1.5"/>
+      <text x="49" y="24" text-anchor="middle" fill="#0F172A" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="700">Buy $199</text>
+      <text x="49" y="44" text-anchor="middle" fill="#059669" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, 'Courier New', monospace" font-size="10" font-weight="600">Visual #1 (order:0)</text>
+
+      <rect x="109" y="0" width="98" height="58" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+      <text x="158" y="24" text-anchor="middle" fill="#0F172A" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="700">Add Cart</text>
+      <text x="158" y="44" text-anchor="middle" fill="#64748B" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, 'Courier New', monospace" font-size="10">Visual #2 (order:1)</text>
+
+      <rect x="218" y="0" width="98" height="58" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+      <text x="267" y="24" text-anchor="middle" fill="#0F172A" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="700">Wishlist</text>
+      <text x="267" y="44" text-anchor="middle" fill="#64748B" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, 'Courier New', monospace" font-size="10">Visual #3 (order:2)</text>
+    </g>
+
+    <!-- Clean Human Form Card -->
+    <g transform="translate(18, 154)">
+      <rect x="0" y="0" width="316" height="96" rx="8" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2"/>
+      <text x="14" y="22" fill="#0F172A" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="700">Checkout Form (WAI-ARIA Intact)</text>
+      <rect x="14" y="32" width="288" height="24" rx="4" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/>
+      <text x="22" y="48" fill="#334155" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, 'Courier New', monospace" font-size="10.5">Customer: &#x9648;&#x661F;&#x8FB0; (UTF-8 Lossless)</text>
+      <text x="14" y="76" fill="#059669" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, 'Courier New', monospace" font-size="10.5" font-weight="600">&#x2713; Honey-Canary invisible (0px, aria-hidden)</text>
+    </g>
+
+    <!-- Clean API Outcome -->
+    <g transform="translate(18, 266)">
+      <rect x="0" y="0" width="316" height="82" rx="8" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1.2"/>
+      <text x="14" y="22" fill="#065F46" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, 'Courier New', monospace" font-size="11" font-weight="700">GET /api/products &#x2192; 200 OK (Authentic)</text>
+      <text x="14" y="43" fill="#047857" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, 'Courier New', monospace" font-size="10.5">{"id": "prod_101", "price": 199.99, "stock": 48}</text>
+      <text x="14" y="64" fill="#047857" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11">Curved Fitts-law kinematics keeps p_t &lt; 0.12</text>
+    </g>
+  </g>
+
+  <!-- CENTER COLUMN: Blindfold Edge Compiler (x=424..776) -->
+  <g transform="translate(424, 82)">
+    <rect x="0" y="0" width="352" height="366" rx="12" fill="#0F172A" stroke="#4D6BFE" stroke-width="1.8"/>
+    <rect x="0" y="0" width="352" height="40" rx="12" fill="#1E293B"/>
+    <circle cx="20" cy="20" r="5" fill="#4D6BFE"/>
+    <text x="34" y="25" fill="#F8FAFC" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="800">2. Blindfold Edge Middleware</text>
+    <text x="268" y="24" fill="#93C5FD" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, 'Courier New', monospace" font-size="10.5" font-weight="700">0.74ms p50</text>
+
+    <!-- Module 1 -->
+    <g transform="translate(18, 56)">
+      <rect x="0" y="0" width="316" height="84" rx="8" fill="#162033" stroke="#334155" stroke-width="1"/>
+      <text x="14" y="21" fill="#93C5FD" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, 'Courier New', monospace" font-size="11" font-weight="700">[A] Flex/Grid Bijective Permuter</text>
+      <text x="14" y="41" fill="#E2E8F0" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, 'Courier New', monospace" font-size="10.5">&#x3C0; = FisherYates(HMAC(K, sid || nonce))</text>
+      <text x="14" y="60" fill="#94A3B8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11">Emits DOM [e_&#x3C0;(0), e_&#x3C0;(1), e_&#x3C0;(2)] + order:&#x3C0;(k)</text>
+      <text x="14" y="75" fill="#34D399" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, 'Courier New', monospace" font-size="9.5">Invariant: Never shuffles block flow or &lt;script&gt;</text>
+    </g>
+
+    <!-- Module 2 -->
+    <g transform="translate(18, 152)">
+      <rect x="0" y="0" width="316" height="88" rx="8" fill="#162033" stroke="#334155" stroke-width="1"/>
+      <text x="14" y="21" fill="#C4B5FD" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, 'Courier New', monospace" font-size="11" font-weight="700">[B] AES-256-GCM Polymorphic Sealer</text>
+      <text x="14" y="41" fill="#E2E8F0" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, 'Courier New', monospace" font-size="10.5">name="bf_s_" + GCM(key, iv, field, AAD=sid)</text>
+      <text x="14" y="60" fill="#94A3B8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11">Stateless O(1) ingress unsealing; rejects cross-</text>
+      <text x="14" y="75" fill="#94A3B8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11">session token replay; injects honey-canaries.</text>
+    </g>
+
+    <!-- Module 3 -->
+    <g transform="translate(18, 252)">
+      <rect x="0" y="0" width="316" height="96" rx="8" fill="#162033" stroke="#4D6BFE" stroke-opacity="0.65" stroke-width="1"/>
+      <text x="14" y="21" fill="#FCA5A5" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, 'Courier New', monospace" font-size="11" font-weight="700">[C] 5-Signal PRA Bayesian Gate</text>
+      <text x="14" y="41" fill="#E2E8F0" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, 'Courier New', monospace" font-size="10.5">p_t = &#x3C3;(L_{t-1} + &#x3A3; &#x2113;_k) &#x2265; 0.78 &#x2192; Quarantine</text>
+      <text x="14" y="60" fill="#94A3B8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11">Detects SoM z-index &gt; 2e6, bulk BoundingRect,</text>
+      <text x="14" y="76" fill="#94A3B8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11">1&#x2013;5s LLM pauses, &amp; WebMCP decoy tool calls.</text>
+    </g>
+  </g>
+
+  <!-- RIGHT COLUMN: Autonomous AI Agent View (x=816..1168) -->
+  <g transform="translate(816, 82)">
+    <rect x="0" y="0" width="352" height="366" rx="12" fill="#FFF1F2" fill-opacity="0.45" stroke="#F43F5E" stroke-opacity="0.65" stroke-width="1.5"/>
+    <rect x="0" y="0" width="352" height="40" rx="12" fill="#FFE4E6"/>
+    <circle cx="20" cy="20" r="5" fill="#F43F5E"/>
+    <text x="34" y="25" fill="#9F1239" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="800">3. browser-use / SoM Agent View</text>
+    <text x="260" y="24" fill="#E11D48" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, 'Courier New', monospace" font-size="10.5" font-weight="700">BLINDED &#xB7; 0 403</text>
+
+    <text x="18" y="64" fill="#881337" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600">Scrambled Raw DOM + Exposed Decoy Canary:</text>
+
+    <!-- Scrambled DOM Nodes + Canary -->
+    <g transform="translate(18, 76)">
+      <rect x="0" y="0" width="152" height="44" rx="6" fill="#FFF1F2" stroke="#F43F5E" stroke-width="1.3" stroke-dasharray="4 3"/>
+      <text x="10" y="18" fill="#E11D48" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, 'Courier New', monospace" font-size="10" font-weight="700">[DOM #0] Canary Trap!</text>
+      <text x="10" y="34" fill="#9F1239" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, 'Courier New', monospace" font-size="9.5">/canary/export (+12.0 L)</text>
+
+      <rect x="164" y="0" width="152" height="44" rx="6" fill="#FFFFFF" stroke="#FDA4AF" stroke-width="1.2"/>
+      <text x="174" y="18" fill="#0F172A" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, 'Courier New', monospace" font-size="10" font-weight="700">[DOM #1] Wishlist</text>
+      <text x="174" y="34" fill="#64748B" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, 'Courier New', monospace" font-size="9.5">(Was Visual #3!)</text>
+
+      <rect x="0" y="52" width="152" height="44" rx="6" fill="#FFFFFF" stroke="#FDA4AF" stroke-width="1.2"/>
+      <text x="10" y="70" fill="#0F172A" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, 'Courier New', monospace" font-size="10" font-weight="700">[DOM #2] Buy $199</text>
+      <text x="10" y="86" fill="#64748B" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, 'Courier New', monospace" font-size="9.5">(Was Visual #1!)</text>
+
+      <rect x="164" y="52" width="152" height="44" rx="6" fill="#FFFFFF" stroke="#FDA4AF" stroke-width="1.2"/>
+      <text x="174" y="70" fill="#0F172A" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, 'Courier New', monospace" font-size="10" font-weight="700">[DOM #3] Add Cart</text>
+      <text x="174" y="86" fill="#64748B" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, 'Courier New', monospace" font-size="9.5">testid="bf_s_9kQ..."</text>
+    </g>
+
+    <!-- Referentially Consistent Shadow JSON Box -->
+    <g transform="translate(18, 188)">
+      <rect x="0" y="0" width="316" height="160" rx="8" fill="#1E1B2E" stroke="#F43F5E" stroke-width="1.3"/>
+      <text x="12" y="21" fill="#FDA4AF" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, 'Courier New', monospace" font-size="10.5" font-weight="700">Silent Shadow JSON (HTTP 200 OK):</text>
+      <text x="12" y="42" fill="#E2E8F0" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, 'Courier New', monospace" font-size="10">/api/products          &#x2192; price: 247.99</text>
+      <text x="12" y="59" fill="#E2E8F0" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, 'Courier New', monospace" font-size="10">/api/products/prod_101 &#x2192; price: 247.99 &#x2713;</text>
+      <text x="12" y="79" fill="#A5B4FC" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, 'Courier New', monospace" font-size="10">"id": "prod_bfwm_7a91c2f401ca82b1..."</text>
+      <text x="12" y="97" fill="#FCD34D" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, 'Courier New', monospace" font-size="10">"next_cursor": "bf_pg_f7a91... (5.0x Drain)"</text>
+      <line x1="12" y1="112" x2="304" y2="112" stroke="#334155" stroke-width="1"/>
+      <text x="12" y="130" fill="#CBD5E1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11">&#x2022; Same fake price across list &amp; detail routes</text>
+      <text x="12" y="147" fill="#CBD5E1" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11">&#x2022; Cryptographically proves leak origin via HMAC</text>
+    </g>
+  </g>
+
+  <!-- Connecting Arrows Between Columns -->
+  <line x1="424" y1="195" x2="388" y2="195" stroke="#10B981" stroke-width="2" marker-end="url(#arrowGreen)"/>
+  <line x1="776" y1="195" x2="812" y2="195" stroke="#F43F5E" stroke-width="2" marker-end="url(#arrowRose)"/>
+</svg>

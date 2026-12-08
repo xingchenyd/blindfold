@@ -15,6 +15,7 @@
   ],
   "scripts": {
     "build": "tsc -p tsconfig.json",
+    "generate:assets": "node scripts/generate-assets.mjs",
     "build:test": "tsc -p tsconfig.test.json",
     "test": "npm run build:test && node --test \"dist-test/tests/*.test.js\"",
     "test:regression": "npm run build:test && node --test dist-test/tests/regression.test.js",

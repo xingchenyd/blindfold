@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 380" width="1200" height="380" role="img" aria-label="Blindfold Editorial Hero Banner">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#090C15"/>
+      <stop offset="55%" stop-color="#0B0F19"/>
+      <stop offset="100%" stop-color="#0E1528"/>
+    </linearGradient>
+    <radialGradient id="cobaltGlow" cx="82%" cy="34%" r="44%">
+      <stop offset="0%" stop-color="#4D6BFE" stop-opacity="0.24"/>
+      <stop offset="55%" stop-color="#4D6BFE" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#0B0F19" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="lunarEclipse" cx="82%" cy="34%" r="16%">
+      <stop offset="0%" stop-color="#070A12"/>
+      <stop offset="82%" stop-color="#0A0E1A"/>
+      <stop offset="100%" stop-color="#4D6BFE" stop-opacity="0.45"/>
+    </radialGradient>
+    <linearGradient id="arcStroke" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E2E8F0" stop-opacity="0.55"/>
+      <stop offset="50%" stop-color="#4D6BFE" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#4D6BFE" stop-opacity="0.05"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="380" rx="16" fill="url(#bgGrad)"/>
+  <rect width="1200" height="380" rx="16" fill="url(#cobaltGlow)"/>
+  <g><line x1="60" y1="0" x2="60" y2="380" stroke="#94A3B8" stroke-opacity="0.06" stroke-width="1"/><line x1="120" y1="0" x2="120" y2="380" stroke="#94A3B8" stroke-opacity="0.06" stroke-width="1"/><line x1="180" y1="0" x2="180" y2="380" stroke="#94A3B8" stroke-opacity="0.06" stroke-width="1"/><line x1="240" y1="0" x2="240" y2="380" stroke="#94A3B8" stroke-opacity="0.06" stroke-width="1"/><line x1="300" y1="0" x2="300" y2="380" stroke="#94A3B8" stroke-opacity="0.06" stroke-width="1"/><line x1="360" y1="0" x2="360" y2="380" stroke="#94A3B8" stroke-opacity="0.06" stroke-width="1"/><line x1="420" y1="0" x2="420" y2="380" stroke="#94A3B8" stroke-opacity="0.06" stroke-width="1"/><line x1="480" y1="0" x2="480" y2="380" stroke="#94A3B8" stroke-opacity="0.06" stroke-width="1"/><line x1="540" y1="0" x2="540" y2="380" stroke="#94A3B8" stroke-opacity="0.06" stroke-width="1"/><line x1="600" y1="0" x2="600" y2="380" stroke="#94A3B8" stroke-opacity="0.06" stroke-width="1"/><line x1="660" y1="0" x2="660" y2="380" stroke="#94A3B8" stroke-opacity="0.06" stroke-width="1"/><line x1="720" y1="0" x2="720" y2="380" stroke="#94A3B8" stroke-opacity="0.06" stroke-width="1"/><line x1="780" y1="0" x2="780" y2="380" stroke="#94A3B8" stroke-opacity="0.06" stroke-width="1"/><line x1="840" y1="0" x2="840" y2="380" stroke="#94A3B8" stroke-opacity="0.06" stroke-width="1"/><line x1="900" y1="0" x2="900" y2="380" stroke="#94A3B8" stroke-opacity="0.06" stroke-width="1"/><line x1="960" y1="0" x2="960" y2="380" stroke="#94A3B8" stroke-opacity="0.06" stroke-width="1"/><line x1="1020" y1="0" x2="1020" y2="380" stroke="#94A3B8" stroke-opacity="0.06" stroke-width="1"/><line x1="1080" y1="0" x2="1080" y2="380" stroke="#94A3B8" stroke-opacity="0.06" stroke-width="1"/><line x1="1140" y1="0" x2="1140" y2="380" stroke="#94A3B8" stroke-opacity="0.06" stroke-width="1"/><line x1="0" y1="60" x2="1200" y2="60" stroke="#94A3B8" stroke-opacity="0.06" stroke-width="1"/><line x1="0" y1="120" x2="1200" y2="120" stroke="#94A3B8" stroke-opacity="0.06" stroke-width="1"/><line x1="0" y1="180" x2="1200" y2="180" stroke="#94A3B8" stroke-opacity="0.06" stroke-width="1"/><line x1="0" y1="240" x2="1200" y2="240" stroke="#94A3B8" stroke-opacity="0.06" stroke-width="1"/><line x1="0" y1="300" x2="1200" y2="300" stroke="#94A3B8" stroke-opacity="0.06" stroke-width="1"/><line x1="0" y1="360" x2="1200" y2="360" stroke="#94A3B8" stroke-opacity="0.06" stroke-width="1"/></g>
+
+  <!-- Lunar Eclipse & Optical Refraction Geometry (Right Focal Composition) -->
+  <g>
+    <circle cx="980" cy="130" r="195" fill="none" stroke="#4D6BFE" stroke-opacity="0.14" stroke-width="1" stroke-dasharray="4 6"/>
+    <circle cx="980" cy="130" r="142" fill="none" stroke="url(#arcStroke)" stroke-width="1.4"/>
+    <circle cx="980" cy="130" r="96" fill="url(#lunarEclipse)" stroke="#E2E8F0" stroke-opacity="0.28" stroke-width="1.2"/>
+    <path d="M 810 198 Q 980 65 1148 164" fill="none" stroke="#4D6BFE" stroke-opacity="0.55" stroke-width="1.5"/>
+    <path d="M 836 82 Q 985 190 1136 96" fill="none" stroke="#E2E8F0" stroke-opacity="0.24" stroke-width="1"/>
+    <circle cx="888" cy="146" r="3.5" fill="#E2E8F0"/>
+    <circle cx="1062" cy="108" r="4" fill="#4D6BFE"/>
+    <circle cx="1018" cy="218" r="2.8" fill="#10B981"/>
+  </g>
+
+  <!-- Top Pill Badge -->
+  <g transform="translate(64, 42)">
+    <rect x="0" y="0" width="386" height="28" rx="14" fill="#151C2F" stroke="#4D6BFE" stroke-opacity="0.45" stroke-width="1"/>
+    <circle cx="16" cy="14" r="4" fill="#4D6BFE"/>
+    <text x="28" y="18.5" fill="#CBD5E1" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, 'Courier New', monospace" font-size="11.5" font-weight="600" letter-spacing="0.4">BLINDFOLD v1.0 &#xB7; SYSTEMS &amp; DECEPTION SECURITY</text>
+  </g>
+
+  <!-- Editorial Brand Title & Subtitle -->
+  <text x="64" y="122" fill="#F8FAFC" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="44" font-weight="800" letter-spacing="-1.2">Blindfold</text>
+  <text x="268" y="120" fill="#4D6BFE" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, 'Courier New', monospace" font-size="17" font-weight="600">/&#x2C8;bla&#x26A;nd.fo&#x28A;ld/</text>
+
+  <text x="64" y="160" fill="#E2E8F0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="20" font-weight="600" letter-spacing="-0.2">
+    Zero-Friction Visual-DOM Divergence &amp; Session-Consistent Shadow-View Middleware
+  </text>
+  <text x="64" y="190" fill="#94A3B8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14.5">
+    Defending web apps &amp; JSON APIs against browser-use, Set-of-Marks (SoM), Computer-Use, and WebMCP AI agents
+  </text>
+  <text x="64" y="213" fill="#94A3B8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14.5">
+    with 0 CAPTCHAs, 100% pixel-invariant CSS layout, referential shadow poisoning, and 128-bit HMAC watermarks.
+  </text>
+
+  <!-- 4 Crisp KPI Strip Cards -->
+  
+    <g transform="translate(64, 258)">
+      <rect x="0" y="0" width="256" height="88" rx="10" fill="#111624" fill-opacity="0.92" stroke="#334155" stroke-opacity="0.55" stroke-width="1"/>
+      <line x1="16" y1="0" x2="88" y2="0" stroke="#10B981" stroke-width="2"/>
+      <text x="20" y="36" fill="#F8FAFC" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, 'Courier New', monospace" font-size="25" font-weight="700" letter-spacing="-0.5">0.0%</text>
+      <text x="20" y="57" fill="#CBD5E1" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, 'Courier New', monospace" font-size="10.5" font-weight="600" letter-spacing="0.9">HUMAN FALSE POSITIVES</text>
+      <text x="20" y="74" fill="#64748B" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5">WAI-ARIA &amp; Organic Safe</text>
+    </g>
+    <g transform="translate(336, 258)">
+      <rect x="0" y="0" width="256" height="88" rx="10" fill="#111624" fill-opacity="0.92" stroke="#334155" stroke-opacity="0.55" stroke-width="1"/>
+      <line x1="16" y1="0" x2="88" y2="0" stroke="#4D6BFE" stroke-width="2"/>
+      <text x="20" y="36" fill="#F8FAFC" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, 'Courier New', monospace" font-size="25" font-weight="700" letter-spacing="-0.5">100.0%</text>
+      <text x="20" y="57" fill="#CBD5E1" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, 'Courier New', monospace" font-size="10.5" font-weight="600" letter-spacing="0.9">AI AGENT DETECTION</text>
+      <text x="20" y="74" fill="#64748B" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5">SoM &#xB7; PRA &#xB7; WebMCP &#xB7; CDP</text>
+    </g>
+    <g transform="translate(608, 258)">
+      <rect x="0" y="0" width="256" height="88" rx="10" fill="#111624" fill-opacity="0.92" stroke="#334155" stroke-opacity="0.55" stroke-width="1"/>
+      <line x1="16" y1="0" x2="88" y2="0" stroke="#818CF8" stroke-width="2"/>
+      <text x="20" y="36" fill="#F8FAFC" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, 'Courier New', monospace" font-size="25" font-weight="700" letter-spacing="-0.5">0.0%</text>
+      <text x="20" y="57" fill="#CBD5E1" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, 'Courier New', monospace" font-size="10.5" font-weight="600" letter-spacing="0.9">HTTP 403 TIP-OFFS</text>
+      <text x="20" y="74" fill="#64748B" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5">Silent 200 OK Shadow View</text>
+    </g>
+    <g transform="translate(880, 258)">
+      <rect x="0" y="0" width="256" height="88" rx="10" fill="#111624" fill-opacity="0.92" stroke="#334155" stroke-opacity="0.55" stroke-width="1"/>
+      <line x1="16" y1="0" x2="88" y2="0" stroke="#E2E8F0" stroke-width="2"/>
+      <text x="20" y="36" fill="#F8FAFC" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, 'Courier New', monospace" font-size="25" font-weight="700" letter-spacing="-0.5">0.74 ms</text>
+      <text x="20" y="57" fill="#CBD5E1" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, 'Courier New', monospace" font-size="10.5" font-weight="600" letter-spacing="0.9">MEDIAN p50 OVERHEAD</text>
+      <text x="20" y="74" fill="#64748B" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5">0 Runtime Dependencies</text>
+    </g>
+
+  <rect x="0.5" y="0.5" width="1199" height="379" rx="15.5" fill="none" stroke="#334155" stroke-opacity="0.5" stroke-width="1"/>
+</svg>

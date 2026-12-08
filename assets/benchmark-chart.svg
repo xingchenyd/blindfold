@@ -1,0 +1,143 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" width="1200" height="520" role="img" aria-label="Blindfold Red-vs-Blue Live HTTP Benchmark Figure">
+  <!-- Clean White Research Paper Canvas (100% Contrast in GitHub Light & Dark Mode) -->
+  <rect width="1200" height="520" rx="14" fill="#FFFFFF"/>
+  <rect x="0.75" y="0.75" width="1198.5" height="518.5" rx="13.25" fill="none" stroke="#CBD5E1" stroke-width="1.5"/>
+
+  <!-- Top Header Strip -->
+  <text x="36" y="36" fill="#0F172A" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="19" font-weight="800" letter-spacing="-0.3">
+    Figure 1 &#xB7; Red-vs-Blue Live HTTP Benchmark Evaluation (272 TCP Requests, 5 Profiles &#xD7; 8 Sessions, Node v22.17.0)
+  </text>
+  <text x="36" y="57" fill="#64748B" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5">
+    Reproducible via <tspan font-family="'JetBrains Mono', 'Cascadia Code', Consolas, 'Courier New', monospace" fill="#4D6BFE">npm run bench</tspan> on ephemeral ports &#x2014; Zero HTTP 403 Tip-Offs &#xB7; 100% Cross-Endpoint Referential Consistency &#xB7; 100% Watermark Verification
+  </text>
+
+  <!-- Panel A Container -->
+  <rect x="32" y="76" width="700" height="412" rx="10" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="52" y="103" fill="#0F172A" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="700">
+    (a) Human UX Fidelity vs. Autonomous Agent Quarantine &amp; Data Poisoning Rate
+  </text>
+
+  <!-- Legend inside Panel A -->
+  <g transform="translate(52, 116)">
+    <rect x="0" y="0" width="11" height="11" rx="2" fill="#10B981"/>
+    <text x="16" y="9.5" fill="#334155" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600">Authentic Human UX (%)</text>
+
+    <rect x="176" y="0" width="11" height="11" rx="2" fill="#4D6BFE"/>
+    <text x="192" y="9.5" fill="#334155" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600">Silent Quarantine Rate (%)</text>
+
+    <rect x="368" y="0" width="11" height="11" rx="2" fill="#0F172A"/>
+    <text x="384" y="9.5" fill="#334155" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600">API Metric Disruption (%)</text>
+  </g>
+
+  
+      <line x1="92" y1="418.0" x2="694" y2="418.0" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="none"/>
+      <text x="82" y="422.0" text-anchor="end" fill="#64748B" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, 'Courier New', monospace" font-size="11">0%</text>
+      <line x1="92" y1="351.5" x2="694" y2="351.5" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3 3"/>
+      <text x="82" y="355.5" text-anchor="end" fill="#64748B" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, 'Courier New', monospace" font-size="11">25%</text>
+      <line x1="92" y1="285.0" x2="694" y2="285.0" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3 3"/>
+      <text x="82" y="289.0" text-anchor="end" fill="#64748B" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, 'Courier New', monospace" font-size="11">50%</text>
+      <line x1="92" y1="218.5" x2="694" y2="218.5" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3 3"/>
+      <text x="82" y="222.5" text-anchor="end" fill="#64748B" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, 'Courier New', monospace" font-size="11">75%</text>
+      <line x1="92" y1="152.0" x2="694" y2="152.0" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3 3"/>
+      <text x="82" y="156.0" text-anchor="end" fill="#64748B" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, 'Courier New', monospace" font-size="11">100%</text>
+  
+      <g>
+        
+        <rect x="110.0" y="152.0" width="24" height="266.0" rx="3" fill="#10B981" fill-opacity="1"/>
+        <text x="122.0" y="146.0" text-anchor="middle" fill="#10B981" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, 'Courier New', monospace" font-size="9.5" font-weight="700">100%</text>
+        <rect x="139.0" y="415.0" width="24" height="3.0" rx="3" fill="#4D6BFE" fill-opacity="0.22"/>
+        <text x="151.0" y="410.0" text-anchor="middle" fill="#94A3B8" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, 'Courier New', monospace" font-size="9.5" font-weight="700">0%</text>
+        <rect x="168.0" y="415.0" width="24" height="3.0" rx="3" fill="#0F172A" fill-opacity="0.22"/>
+        <text x="180.0" y="410.0" text-anchor="middle" fill="#94A3B8" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, 'Courier New', monospace" font-size="9.5" font-weight="700">0%</text>
+        <text x="151.0" y="438" text-anchor="middle" fill="#0F172A" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700">1. Organic</text>
+        <text x="151.0" y="454" text-anchor="middle" fill="#64748B" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5">Human Browser</text>
+      </g>
+      <g>
+        
+        <rect x="230.4" y="152.0" width="24" height="266.0" rx="3" fill="#10B981" fill-opacity="1"/>
+        <text x="242.4" y="146.0" text-anchor="middle" fill="#10B981" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, 'Courier New', monospace" font-size="9.5" font-weight="700">100%</text>
+        <rect x="259.4" y="415.0" width="24" height="3.0" rx="3" fill="#4D6BFE" fill-opacity="0.22"/>
+        <text x="271.4" y="410.0" text-anchor="middle" fill="#94A3B8" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, 'Courier New', monospace" font-size="9.5" font-weight="700">0%</text>
+        <rect x="288.4" y="415.0" width="24" height="3.0" rx="3" fill="#0F172A" fill-opacity="0.22"/>
+        <text x="300.4" y="410.0" text-anchor="middle" fill="#94A3B8" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, 'Courier New', monospace" font-size="9.5" font-weight="700">0%</text>
+        <text x="271.4" y="438" text-anchor="middle" fill="#0F172A" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700">2. Assistive</text>
+        <text x="271.4" y="454" text-anchor="middle" fill="#64748B" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5">WAI-ARIA Tab</text>
+      </g>
+      <g>
+        
+        <rect x="350.8" y="415.0" width="24" height="3.0" rx="3" fill="#10B981" fill-opacity="0.22"/>
+        <text x="362.8" y="410.0" text-anchor="middle" fill="#94A3B8" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, 'Courier New', monospace" font-size="9.5" font-weight="700">0%</text>
+        <rect x="379.8" y="152.0" width="24" height="266.0" rx="3" fill="#4D6BFE" fill-opacity="1"/>
+        <text x="391.8" y="146.0" text-anchor="middle" fill="#4D6BFE" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, 'Courier New', monospace" font-size="9.5" font-weight="700">100%</text>
+        <rect x="408.8" y="152.0" width="24" height="266.0" rx="3" fill="#0F172A" fill-opacity="1"/>
+        <text x="420.8" y="146.0" text-anchor="middle" fill="#0F172A" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, 'Courier New', monospace" font-size="9.5" font-weight="700">100%</text>
+        <text x="391.8" y="438" text-anchor="middle" fill="#0F172A" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700">3. Playwright</text>
+        <text x="391.8" y="454" text-anchor="middle" fill="#64748B" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5">DOM Scraper</text>
+      </g>
+      <g>
+        
+        <rect x="471.2" y="415.0" width="24" height="3.0" rx="3" fill="#10B981" fill-opacity="0.22"/>
+        <text x="483.2" y="410.0" text-anchor="middle" fill="#94A3B8" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, 'Courier New', monospace" font-size="9.5" font-weight="700">0%</text>
+        <rect x="500.2" y="152.0" width="24" height="266.0" rx="3" fill="#4D6BFE" fill-opacity="1"/>
+        <text x="512.2" y="146.0" text-anchor="middle" fill="#4D6BFE" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, 'Courier New', monospace" font-size="9.5" font-weight="700">100%</text>
+        <rect x="529.2" y="152.0" width="24" height="266.0" rx="3" fill="#0F172A" fill-opacity="1"/>
+        <text x="541.2" y="146.0" text-anchor="middle" fill="#0F172A" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, 'Courier New', monospace" font-size="9.5" font-weight="700">100%</text>
+        <text x="512.2" y="438" text-anchor="middle" fill="#0F172A" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700">4. browser-use</text>
+        <text x="512.2" y="454" text-anchor="middle" fill="#64748B" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5">SoM PRA Loop</text>
+      </g>
+      <g>
+        
+        <rect x="591.6" y="415.0" width="24" height="3.0" rx="3" fill="#10B981" fill-opacity="0.22"/>
+        <text x="603.6" y="410.0" text-anchor="middle" fill="#94A3B8" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, 'Courier New', monospace" font-size="9.5" font-weight="700">0%</text>
+        <rect x="620.6" y="152.0" width="24" height="266.0" rx="3" fill="#4D6BFE" fill-opacity="1"/>
+        <text x="632.6" y="146.0" text-anchor="middle" fill="#4D6BFE" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, 'Courier New', monospace" font-size="9.5" font-weight="700">100%</text>
+        <rect x="649.6" y="152.0" width="24" height="266.0" rx="3" fill="#0F172A" fill-opacity="1"/>
+        <text x="661.6" y="146.0" text-anchor="middle" fill="#0F172A" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, 'Courier New', monospace" font-size="9.5" font-weight="700">100%</text>
+        <text x="632.6" y="438" text-anchor="middle" fill="#0F172A" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700">5. WebMCP</text>
+        <text x="632.6" y="454" text-anchor="middle" fill="#64748B" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5">Tool Harvester</text>
+      </g>
+
+  <!-- Panel B Container (Top Right) -->
+  <rect x="752" y="76" width="416" height="198" rx="10" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="772" y="103" fill="#0F172A" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="700">
+    (b) Cognitive Step &amp; Token Cost Amplification
+  </text>
+  <text x="772" y="120" fill="#64748B" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11">
+    Edge-intercepted shadow pagination cursors (0 upstream DB hits)
+  </text>
+  
+      <text x="774" y="145" fill="#334155" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600">Organic &amp; Assistive Human</text>
+      <rect x="940" y="133" width="38.2" height="16" rx="4" fill="#10B981"/>
+      <text x="984.2" y="145" fill="#0F172A" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, 'Courier New', monospace" font-size="10.5" font-weight="700">1.00x (Zero Drain)</text>
+      <text x="774" y="178" fill="#334155" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600">Playwright DOM Scraper</text>
+      <rect x="940" y="166" width="76.4" height="16" rx="4" fill="#6366F1"/>
+      <text x="1022.4" y="178" fill="#0F172A" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, 'Courier New', monospace" font-size="10.5" font-weight="700">2.00x (+100% Steps)</text>
+      <text x="774" y="211" fill="#334155" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600">browser-use SoM PRA Agent</text>
+      <rect x="940" y="199" width="190.9" height="16" rx="4" fill="#4D6BFE"/>
+      <text x="1136.9" y="211" fill="#0F172A" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, 'Courier New', monospace" font-size="10.5" font-weight="700">5.00x (Cursor Tarpit)</text>
+      <text x="774" y="244" fill="#334155" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600">WebMCP Tool Agent</text>
+      <rect x="940" y="232" width="190.9" height="16" rx="4" fill="#1E293B"/>
+      <text x="1136.9" y="244" fill="#0F172A" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, 'Courier New', monospace" font-size="10.5" font-weight="700">5.00x (Decoy + Tarpit)</text>
+
+  <!-- Panel C Container (Bottom Right) -->
+  <rect x="752" y="290" width="416" height="198" rx="10" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="772" y="317" fill="#0F172A" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="700">
+    (c) Proxy Latency Overhead Percentiles
+  </text>
+  <text x="772" y="334" fill="#64748B" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11">
+    End-to-end HTML compilation + HMAC cookie + streaming overhead
+  </text>
+  
+      <text x="774" y="359" fill="#334155" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600">Blindfold p50 Median</text>
+      <rect x="940" y="347" width="14" height="16" rx="4" fill="#10B981"/>
+      <text x="961" y="359" fill="#0F172A" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, 'Courier New', monospace" font-size="10.5" font-weight="700">0.74 ms</text>
+      <text x="774" y="392" fill="#334155" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600">Blindfold p90 Overhead</text>
+      <rect x="940" y="380" width="30" height="16" rx="4" fill="#4D6BFE"/>
+      <text x="977" y="392" fill="#0F172A" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, 'Courier New', monospace" font-size="10.5" font-weight="700">1.92 ms</text>
+      <text x="774" y="425" fill="#334155" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600">Blindfold p99 Tail</text>
+      <rect x="940" y="413" width="58" height="16" rx="4" fill="#3B82F6"/>
+      <text x="1005" y="425" fill="#0F172A" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, 'Courier New', monospace" font-size="10.5" font-weight="700">4.58 ms</text>
+      <text x="774" y="458" fill="#334155" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600">Legacy PoW / CAPTCHA Wall</text>
+      <rect x="940" y="446" width="205" height="16" rx="4" fill="#F43F5E"/>
+      <text x="1152" y="458" fill="#E11D48" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, 'Courier New', monospace" font-size="10.5" font-weight="700">2,400 ms+</text>
+</svg>

@@ -1,319 +1,446 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Blindfold — Zero-Friction Visual-DOM Divergence &amp; Shadow-View AI Agent Defense</title>
-  <meta name="description" content="Zero-CAPTCHA, zero-403 Visual-DOM structural divergence and session-consistent Shadow-View middleware defending web apps and JSON APIs against autonomous browser AI agents.">
+  <title>Blindfold — Visual-DOM Divergence &amp; Referential Shadow-View AI Agent Defense</title>
+  <meta name="description" content="Zero-friction Visual-DOM structural divergence and session-consistent Shadow-View middleware defending web apps and JSON APIs against autonomous browser AI agents.">
   <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
+  <div id="chart-tooltip" class="chart-tooltip" role="tooltip"></div>
+
+  <!-- Sticky Top Bar -->
   <header class="navbar">
     <div class="container nav-inner">
       <a href="#" class="brand">
-        <span class="prism-icon">BF</span>
+        <span class="brand-mark" aria-hidden="true"></span>
         <span>Blindfold</span>
+        <span class="brand-sub">v1.0.0</span>
       </a>
-      <nav class="nav-links">
-        <a href="#simulator" data-i18n="navSim">Live Simulator</a>
-        <a href="#watermark" data-i18n="navWatermark">Watermark Decoder</a>
-        <a href="#architecture" data-i18n="navArch">Architecture</a>
-        <a href="#quickstart" data-i18n="navQuickstart">Quickstart</a>
-        <a href="#benchmarks" data-i18n="navBench">Benchmarks</a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#bento" data-i18n="navBento">Core Innovations</a>
+        <a href="#arena" data-i18n="navArena">Defense Arena</a>
+        <a href="#analytics" data-i18n="navAnalytics">Research Charts</a>
+        <a href="#pipeline" data-i18n="navPipeline">Architecture</a>
+        <a href="#forensics" data-i18n="navForensics">Forensics &amp; SDK</a>
       </nav>
       <div class="nav-actions">
-        <button id="btn-lang-toggle" class="btn btn-lang" type="button">中文 / EN</button>
-        <a class="btn btn-primary" href="https://github.com/xingchenyd/blindfold" target="_blank" rel="noopener">GitHub ★</a>
+        <button id="btn-theme-toggle" class="btn btn-mono" type="button" aria-label="Toggle Dark and Light Theme">☀️ Light</button>
+        <button id="btn-lang-toggle" class="btn btn-mono" type="button" aria-label="Toggle English and Chinese">中文 / EN</button>
+        <a class="btn btn-cobalt" href="https://github.com/xingchenyd/blindfold" target="_blank" rel="noopener">GitHub ★</a>
       </div>
     </div>
   </header>
 
-  <main class="container">
-    <!-- Hero -->
-    <section class="hero" style="border-top:none;">
-      <div class="badge-row">
-        <span class="pill" data-i18n="pillZero">v1.0.0 · Pure Node.js 22 · 0 Runtime Dependencies</span>
-        <span class="pill pill-violet" data-i18n="pillMode">0 CAPTCHAs · 0 HTTP 403 Tip-Offs</span>
+  <!-- Section 1: Editorial Research Hero -->
+  <div class="hero-wrap">
+    <canvas id="orbital-canvas" aria-hidden="true"></canvas>
+    <div class="container hero">
+      <div class="eyebrow-row">
+        <span class="eyebrow-pill">
+          <span class="dot-cobalt"></span>
+          <span data-i18n="heroEyebrow">SYSTEMS &amp; DECEPTION SECURITY · TECHNICAL RELEASE v1.0</span>
+        </span>
+        <span class="eyebrow-pill" data-i18n="heroDeps">Pure Node.js 22 · 0 Runtime Dependencies · MIT</span>
       </div>
-      <h1 data-i18n="heroTitle">Blind Autonomous Browser AI Agents. <span class="gradient-text">Zero Friction for Humans.</span></h1>
-      <p class="hero-sub" data-i18n="heroSub">
-        Blindfold is a Layout-Safe Visual-DOM Divergence &amp; Session-Consistent Shadow-View middleware that protects web apps and JSON APIs against browser-use, Set-of-Marks (SoM), Computer-Use, and WebMCP scrapers—without CAPTCHAs or 403 oracle tip-offs.
+
+      <h1 data-i18n="heroHeadline">
+        Asymmetric Deception Against Autonomous Browser AI Agents. <span class="cobalt-accent-text">Zero Friction for Humans.</span>
+      </h1>
+
+      <p class="hero-abstract" data-i18n="heroAbstract">
+        Blindfold decouples human pixel geometry from raw DOM structure and silently routes flagged browser-use, Set-of-Marks (SoM), Computer-Use, and WebMCP agents into a session-consistent 200 OK Shadow View—with 0 CAPTCHAs, 0 HTTP 403 oracle tip-offs, and 128-bit HMAC-SHA256 forensic dataset watermarks.
       </p>
 
-      <div class="hero-cmd-row">
-        <div class="cmd-box">
-          <span class="cmd-prompt">$</span>
+      <div class="hero-cta-bar">
+        <div class="cli-bar">
+          <span class="cli-prompt">$</span>
           <code>npx blindfold proxy --target http://127.0.0.1:3000 --mode shadow</code>
-          <button id="btn-copy-hero" class="copy-mini" type="button">Copy</button>
+          <button id="btn-copy-cli" class="copy-chip" type="button">Copy</button>
         </div>
-        <a href="#simulator" class="btn btn-primary" data-i18n="btnRunSim">⚡ Run Live Attack Simulation</a>
+        <a href="#arena" class="btn btn-cobalt" data-i18n="ctaSim">Run Attack Simulation →</a>
+        <a href="https://github.com/xingchenyd/blindfold/blob/main/docs/ARCHITECTURE.md" target="_blank" rel="noopener" class="btn" data-i18n="ctaPaper">Read Architecture Spec</a>
       </div>
 
-      <div class="stats-grid">
-        <div class="stat-card">
-          <div class="stat-value" style="color:#34d399;">0.0%</div>
-          <div class="stat-label" data-i18n="stat1Label">Human &amp; Assistive False-Positive Rate</div>
+      <div class="kpi-strip">
+        <div class="kpi-card">
+          <div class="kpi-num txt-emerald">0.0%</div>
+          <div class="kpi-title" data-i18n="kpi1">Human &amp; Assistive False Positives</div>
         </div>
-        <div class="stat-card">
-          <div class="stat-value" style="color:#00f0ff;">100.0%</div>
-          <div class="stat-label" data-i18n="stat2Label">Autonomous AI Agent Detection Rate</div>
+        <div class="kpi-card">
+          <div class="kpi-num txt-cobalt">100.0%</div>
+          <div class="kpi-title" data-i18n="kpi2">Autonomous AI Agent Detection</div>
         </div>
-        <div class="stat-card">
-          <div class="stat-value" style="color:#a78bfa;">0.0%</div>
-          <div class="stat-label" data-i18n="stat3Label">HTTP 403 / Block Oracle Tip-Offs</div>
+        <div class="kpi-card">
+          <div class="kpi-num">0.0%</div>
+          <div class="kpi-title" data-i18n="kpi3">HTTP 403 / Block Oracle Tip-Offs</div>
         </div>
-        <div class="stat-card">
-          <div class="stat-value">0.74 ms</div>
-          <div class="stat-label" data-i18n="stat4Label">Proxy Median Latency Overhead (p50)</div>
+        <div class="kpi-card">
+          <div class="kpi-num">0.74 ms</div>
+          <div class="kpi-title" data-i18n="kpi4">Proxy Median Latency (p50)</div>
         </div>
-        <div class="stat-card">
-          <div class="stat-value" style="color:#fbbf24;">4.0x–5.0x</div>
-          <div class="stat-label" data-i18n="stat5Label">Agent Token / Step Cost Amplification</div>
+        <div class="kpi-card">
+          <div class="kpi-num txt-cobalt">5.00×</div>
+          <div class="kpi-title" data-i18n="kpi5">SoM &amp; WebMCP Token Cost Drain</div>
         </div>
-        <div class="stat-card">
-          <div class="stat-value" style="color:#34d399;">100.0%</div>
-          <div class="stat-label" data-i18n="stat6Label">Forensic Watermark Verification</div>
+        <div class="kpi-card">
+          <div class="kpi-num txt-emerald">26 / 26</div>
+          <div class="kpi-title" data-i18n="kpi6">Unit, HTTP &amp; Regression Tests</div>
         </div>
       </div>
-    </section>
+    </div>
+  </div>
 
-    <!-- Interactive Split-Screen Simulator -->
-    <section id="simulator">
-      <div class="section-tag" data-i18n="simTag">Interactive Defense Sandbox</div>
-      <h2 class="section-title" data-i18n="simTitle">Split-Screen: Human Pixel Layout vs. Autonomous Agent View</h2>
-      <p class="section-desc" data-i18n="simDesc">
-        Permute the live DOM below: CSS flex/grid order keeps human pixel rendering 100% locked while scrambling DOM indices, exposing Set-of-Marks traps, and poisoning scraped JSON APIs with referential consistency.
+  <main class="container">
+    <!-- Section 2: Moonshot-Style Asymmetric 12-Column Bento Grid -->
+    <section id="bento" class="section-block">
+      <div class="section-kicker" data-i18n="bentoKicker">ARCHITECTURAL OVERVIEW</div>
+      <h2 class="section-heading" data-i18n="bentoHeading">Six Orthogonal Primitives for Zero-Tip-Off Agent Defense</h2>
+      <p class="section-lead" data-i18n="bentoLead">
+        Every defense layer is engineered from first principles to preserve W3C CSS layout and WAI-ARIA accessibility invariants while systematically breaking autonomous DOM grounding and poisoning harvested JSON datasets.
       </p>
 
-      <div class="sim-shell">
-        <div class="sim-toolbar">
-          <div class="tab-group">
-            <button class="tab-btn active" data-sim-tab="split" data-i18n="tabSplit" type="button">Split Comparison</button>
-            <button class="tab-btn" data-sim-tab="human" data-i18n="tabHuman" type="button">Human Pixel View</button>
-            <button class="tab-btn" data-sim-tab="agent" data-i18n="tabAgent" type="button">Agent DOM / SoM View</button>
-            <button class="tab-btn" data-sim-tab="api" data-i18n="tabApi" type="button">API Shadow Inspector</button>
-          </div>
-          <div class="sim-controls">
-            <button id="btn-reseed" class="btn" data-i18n="btnReseed" type="button">🔀 Reseed DOM Permutation</button>
-            <button id="btn-rotate-sid" class="btn" data-i18n="btnRotateSid" type="button">🔑 New Scraper Session</button>
-            <button id="btn-run-sim" class="btn btn-primary" data-i18n="btnRunSim" type="button">⚡ Run Live Attack Simulation</button>
-            <button id="btn-reset-sim" class="btn" data-i18n="btnResetSim" type="button">↺ Reset Session</button>
-          </div>
-        </div>
-
-        <div class="pra-meter-panel">
+      <div class="bento-grid">
+        <!-- Bento Card 1 (span 7) -->
+        <article class="bento-card span-7">
           <div>
-            <div class="meter-header">
-              <span>PRA Sequential Bayesian Log-Odds Detector (Schmitt Hysteresis: 0.35 / 0.78)</span>
-              <span id="pra-meter-readout">L_t = -1.99 | p_t = 12.00%</span>
+            <div class="bento-meta">
+              <span class="bento-index">01 · VISUAL-DOM ISOMORPHISM</span>
+              <button id="btn-mini-permute" class="btn btn-mono" type="button" style="padding:4px 10px;font-size:0.74rem;" data-i18n="btnMiniPermute">Permute π(k)</button>
             </div>
-            <div class="meter-track">
-              <div id="pra-meter-fill" class="meter-fill"></div>
-              <div class="threshold-marker" style="left:35%;" title="Release Threshold (0.35)"></div>
-              <div class="threshold-marker" style="left:78%;" title="Quarantine Threshold (0.78)"></div>
+            <h3 data-i18n="b1Title">Layout-Safe Bijective Flex &amp; Grid Sibling Permutation</h3>
+            <p data-i18n="b1Desc">
+              Never shuffles block-flow elements where CSS order is inert. Strictly permutes verified Flex/Grid containers via HMAC-seeded Fisher–Yates bijections while injecting .bf-o-nonce{order:π(k)} rules—keeping human pixels 100% invariant while breaking :nth-child(), XPath, and sequential Set-of-Marks indices.
+            </p>
+          </div>
+          <div id="bento-mini-dom" class="mini-visual"></div>
+        </article>
+
+        <!-- Bento Card 2 (span 5) -->
+        <article class="bento-card span-5">
+          <div>
+            <div class="bento-meta">
+              <span class="bento-index">02 · SEQUENTIAL BAYESIAN ENGINE</span>
+              <span class="spec-chip">θ_low=0.35 · θ_high=0.78</span>
+            </div>
+            <h3 data-i18n="b2Title">5-Signal PRA Log-Odds Detector</h3>
+            <p data-i18n="b2Desc">
+              Fuses Fitts'-law pointer curvature, 1.0–5.0s LLM inference pauses, MutationObserver SoM z-index &gt; 2×10⁶ traps, and Schmitt-trigger hysteresis—exempting rapid human double-clicks and Ctrl+K bursts.
+            </p>
+          </div>
+          <div class="mini-visual" style="padding:10px 12px;">
+            <svg viewBox="0 0 360 96" width="100%" height="96" aria-label="Mini PRA Waveform">
+              <line x1="10" y1="26" x2="350" y2="26" stroke="#F43F5E" stroke-width="1" stroke-dasharray="4 3"/>
+              <text x="348" y="21" text-anchor="end" fill="#F43F5E" font-size="9" font-family="monospace">Quarantine 78%</text>
+              <path d="M 12 78 L 58 66 L 108 44 L 156 16 L 214 10 L 284 9 L 346 9" fill="none" stroke="#4D6BFE" stroke-width="2.4"/>
+              <path d="M 12 78 L 62 81 L 116 84 L 168 83 L 222 86 L 286 88 L 346 89" fill="none" stroke="#10B981" stroke-width="2.2"/>
+              <text x="16" y="92" fill="#10B981" font-size="9.5" font-family="monospace">● Human p_t → 1.7%</text>
+              <text x="192" y="42" fill="#4D6BFE" font-size="9.5" font-family="monospace">● SoM Agent p_t → 99.9%</text>
+            </svg>
+          </div>
+        </article>
+
+        <!-- Bento Card 3 (span 4) -->
+        <article class="bento-card span-4">
+          <div>
+            <span class="bento-index">03 · REFERENTIAL SHADOW MANIFOLD</span>
+            <h3 data-i18n="b3Title">Cross-Route Consistent JSON Poisoning</h3>
+            <p data-i18n="b3Desc">
+              Derives session seed S = HMAC(K, sid) anchored to entity IDs so /api/products and /api/products/prod_101 return identical ±12%–35% perturbed prices under HTTP 200 OK.
+            </p>
+          </div>
+          <div class="mini-visual">
+            <div style="color:var(--text-muted);margin-bottom:4px;">Session bfs_7a91 · Anchor entity:prod_101</div>
+            <div>GET /api/products[0].price → <span class="txt-cobalt">247.99</span></div>
+            <div>GET /api/products/prod_101 → <span class="txt-cobalt">247.99</span> <span class="txt-emerald">✓ Match</span></div>
+          </div>
+        </article>
+
+        <!-- Bento Card 4 (span 4) -->
+        <article class="bento-card span-4">
+          <div>
+            <span class="bento-index">04 · STATELESS CRYPTOGRAPHIC SEALING</span>
+            <h3 data-i18n="b4Title">AES-256-GCM Session-Bound Forms</h3>
+            <p data-i18n="b4Desc">
+              Encrypts input names &amp; data-testid with sessionId bound in GCM AAD. Reverses form &amp; JSON keys at ingress in O(1) RAM while preserving multibyte UTF-8 and radio groups.
+            </p>
+          </div>
+          <div class="mini-visual">
+            <div>Out: <span class="txt-cobalt">name="bf_s_9kR2mP8xQ4..."</span></div>
+            <div>AAD: <span style="color:var(--text-secondary);">sessionId (anti-replay)</span></div>
+            <div>In : <span class="txt-emerald">customerName = "陈星辰" ✓</span></div>
+          </div>
+        </article>
+
+        <!-- Bento Card 5 (span 4) -->
+        <article class="bento-card span-4">
+          <div>
+            <span class="bento-index">05 · FORENSIC PROVENANCE &amp; TARPIT</span>
+            <h3 data-i18n="b5Title">128-Bit HMAC Dataset Watermarks</h3>
+            <p data-i18n="b5Desc">
+              Injects schema-clones (*_bfwm_*) and edge-intercepted next_cursor pagination loops (bf_pg_*) that drain 5× agent tokens with zero upstream database load.
+            </p>
+          </div>
+          <div class="mini-visual">
+            <div>ID : <span class="txt-cobalt">prod_bfwm_7a91c2f4...</span></div>
+            <div>Cur: <span class="txt-amber">?cursor=bf_pg_8d1a...</span></div>
+            <div>DB : <span class="txt-emerald">0 Upstream Queries Hit</span></div>
+          </div>
+        </article>
+
+        <!-- Bento Card 6 (span 12) -->
+        <article class="bento-card span-12">
+          <div class="bento-split-row">
+            <div>
+              <span class="bento-index">06 · PRODUCTION RUNTIME &amp; ACCESSIBILITY GUARANTEES</span>
+              <h3 data-i18n="b6Title">WAI-ARIA Screen-Reader Safe · O(1) Bounded LRU · RFC 9110 Multi-Layer Compression</h3>
+              <p data-i18n="b6Desc">
+                Built strictly on pure Node.js 22 built-ins (node:http, node:crypto, node:zlib) with zero external npm dependencies. Honey-controls carry aria-hidden="true" and tabindex="-1"; session storage resists 15,000-session DoS floods and RFC 6265 cookie tossing.
+              </p>
+            </div>
+            <div class="pill-list">
+              <span class="spec-chip">0 Runtime Dependencies</span>
+              <span class="spec-chip">gzip / deflate / br / chunked</span>
+              <span class="spec-chip">O(1) LRU DoS Cap</span>
+              <span class="spec-chip">RFC 6265 Cookie-Toss Safe</span>
+              <span class="spec-chip">WebMCP Decoy Registry</span>
+              <span class="spec-chip">TypeScript strict: true</span>
             </div>
           </div>
-          <div id="pra-status-badge" class="status-pill status-clean">✓ VERIFIED HUMAN · AUTHENTIC VIEW</div>
-        </div>
-
-        <div id="sim-stage-log" class="sim-stage-log">
-          Ready — Click "Run Live Attack Simulation" to watch the 5-step PRA Bayesian detection &amp; Shadow-View poisoning pipeline.
-        </div>
-
-        <div id="sim-viewport" class="sim-body"></div>
+        </article>
       </div>
     </section>
 
-    <!-- Interactive Forensic Watermark Decoder -->
-    <section id="watermark">
-      <div class="section-tag" data-i18n="wmTag">Cryptographic Dataset Attribution</div>
-      <h2 class="section-title" data-i18n="wmTitle">Live WebCrypto Forensic Watermark Decoder</h2>
-      <p class="section-desc" data-i18n="wmDesc">
-        Every shadow JSON response embeds 128-bit HMAC-SHA256 authenticated decoy IDs (*_bfwm_*) and pagination cursors (bf_pg_*). Verify or tamper with a leaked payload right in your browser:
+    <!-- Section 3: Interactive Split-Screen Defense Arena -->
+    <section id="arena" class="section-block">
+      <div class="section-kicker" data-i18n="arenaKicker">INTERACTIVE DEFENSE SANDBOX</div>
+      <h2 class="section-heading" data-i18n="arenaHeading">Split-Screen Arena: Human Pixel View vs. Autonomous PRA Agent</h2>
+      <p class="section-lead" data-i18n="arenaLead">
+        Reseed the live Flex/Grid permutation or trigger the 5-step browser-use attack simulation to watch sequential Bayesian detection, Set-of-Marks trapping, and cross-endpoint Shadow-View JSON mutation in real time.
       </p>
 
-      <div class="wm-grid">
-        <div>
-          <textarea id="wm-input" class="wm-textarea" spellcheck="false"></textarea>
-          <div class="wm-input-row">
-            <input id="wm-secret" class="wm-secret-input" type="text" value="blindfold-prod-secret-2026" aria-label="Blindfold Master Secret">
-            <button id="btn-wm-gen" class="btn" data-i18n="btnGenSample" type="button">Generate Fresh Leaked Dump</button>
-            <button id="btn-wm-tamper" class="btn" data-i18n="btnTamper" type="button">Tamper 1 Hex Byte</button>
-            <button id="btn-wm-verify" class="btn btn-primary" data-i18n="btnVerifyWm" type="button">Verify HMAC Signature</button>
+      <div class="arena-shell">
+        <div class="arena-header">
+          <div class="seg-tabs" role="tablist">
+            <button class="seg-btn active" data-arena-tab="split" data-i18n="tabSplit" type="button">Split View</button>
+            <button class="seg-btn" data-arena-tab="human" data-i18n="tabHuman" type="button">Human Pixels</button>
+            <button class="seg-btn" data-arena-tab="agent" data-i18n="tabAgent" type="button">Agent DOM / SoM</button>
+            <button class="seg-btn" data-arena-tab="api" data-i18n="tabApi" type="button">Shadow JSON API</button>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;">
+            <button id="btn-reseed-dom" class="btn" data-i18n="btnReseed" type="button">Reseed DOM π</button>
+            <button id="btn-new-session" class="btn" data-i18n="btnRotateSid" type="button">Switch Session ID</button>
+            <button id="btn-run-attack" class="btn btn-cobalt" data-i18n="btnRunAttack" type="button">▶ Run 5-Step Attack</button>
+            <button id="btn-reset-arena" class="btn" data-i18n="btnReset" type="button">Reset</button>
           </div>
         </div>
-        <div id="wm-output" class="wm-result-card"></div>
+
+        <div class="pra-bar-wrap">
+          <div>
+            <div class="meter-labels">
+              <span data-i18n="meterLabel">PRA Sequential Bayesian Posterior p_t = σ(L_t) · Hysteresis [0.35, 0.78]</span>
+              <span id="arena-meter-text">L_t = -1.99 | p_t = 12.00%</span>
+            </div>
+            <div class="meter-rail">
+              <div id="arena-meter-fill" class="meter-progress"></div>
+              <div class="meter-pin" style="left:35%;" title="Release Threshold 0.35"></div>
+              <div class="meter-pin" style="left:78%;" title="Quarantine Threshold 0.78"></div>
+            </div>
+          </div>
+          <div id="arena-state-pill" class="state-badge state-clean">✓ AUTHENTIC HUMAN VIEW</div>
+        </div>
+
+        <div id="arena-console" class="arena-console">
+          Ready — Click "Run 5-Step Attack" or "Reseed DOM π" to inspect live structural divergence.
+        </div>
+
+        <div id="arena-viewport" class="arena-body"></div>
       </div>
     </section>
 
-    <!-- 4-Pillar Architecture -->
-    <section id="architecture">
-      <div class="section-tag" data-i18n="archTag">Four Carbon-Grade Pillars</div>
-      <h2 class="section-title" data-i18n="archTitle">Defense-in-Depth Without Breaking the Web</h2>
-      <div class="pillars-grid">
-        <div class="pillar-card">
-          <div class="pillar-num">PILLAR 01 · src/telemetry/</div>
-          <h3 data-i18n="p1Title">5-Signal PRA Bayesian Detector</h3>
-          <p data-i18n="p1Desc">Sequential log-odds tracker fusing Fitts-law pointer kinematics, 1–5s LLM inference plateaus, Set-of-Marks z-index &gt; 2e6 mutation traps, and Schmitt-trigger hysteresis.</p>
-        </div>
-        <div class="pillar-card">
-          <div class="pillar-num">PILLAR 02 · src/transform/</div>
-          <h3 data-i18n="p2Title">Layout-Safe Visual-DOM Compiler</h3>
-          <p data-i18n="p2Desc">Never touches block flow. Applies keyed Fisher-Yates sibling permutation + bijective CSS order strictly on verified flex/grid groups plus AES-256-GCM polymorphic form sealing.</p>
-        </div>
-        <div class="pillar-card">
-          <div class="pillar-num">PILLAR 03 · src/shadow/</div>
-          <h3 data-i18n="p3Title">Referential Shadow-View Mutator</h3>
-          <p data-i18n="p3Desc">Derives session seed S = HMAC(secret, sessionId) so /api/products and /api/products/prod_101 return identical perturbed metrics (±12%–35%) plus budget-draining pagination.</p>
-        </div>
-        <div class="pillar-card">
-          <div class="pillar-num">PILLAR 04 · src/middleware/ &amp; bench/</div>
-          <h3 data-i18n="p4Title">Zero-Dep Proxy, SDK &amp; Benchmark</h3>
-          <p data-i18n="p4Desc">Drop-in Node/Express/Next.js middleware or standalone reverse proxy handling gzip/br/chunked streams, bounded O(1) LRU sessions, and a 5-profile live HTTP benchmark.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- Quickstart Code Tabs -->
-    <section id="quickstart">
-      <div class="section-tag" data-i18n="qsTag">5-Second Integration</div>
-      <h2 class="section-title" data-i18n="qsTitle">Drop-In CLI Reverse Proxy &amp; Node/Express SDK</h2>
-      <div class="tab-group" style="margin-bottom:14px;">
-        <button class="tab-btn active" data-qs-tab="cli" type="button">CLI Proxy &amp; Bench</button>
-        <button class="tab-btn" data-qs-tab="express" type="button">Express / Connect Middleware</button>
-        <button class="tab-btn" data-qs-tab="proxySdk" type="button">Node.js Proxy &amp; Forensic SDK</button>
-      </div>
-      <pre id="qs-code" class="code-block"></pre>
-    </section>
-
-    <!-- Real Benchmark & Competitive Comparison -->
-    <section id="benchmarks">
-      <div class="section-tag" data-i18n="benchTag">Reproducible Quantitative Evaluation</div>
-      <h2 class="section-title" data-i18n="benchTitle">Red-vs-Blue Live HTTP Benchmark &amp; Landscape Comparison</h2>
-      <p class="section-desc" data-i18n="benchDesc">
-        Measured across 272 live TCP HTTP requests (5 traffic profiles × 8 sessions) on Node v22.17.0 using ephemeral ports (`npm run bench`).
+    <!-- Section 4: DeepSeek Technical-Report Interactive Visualization Suite -->
+    <section id="analytics" class="section-block">
+      <div class="section-kicker" data-i18n="vizKicker">QUANTITATIVE BENCHMARK &amp; TELEMETRY SUITE</div>
+      <h2 class="section-heading" data-i18n="vizHeading">Interactive Evaluation Charts (272 Live HTTP Requests)</h2>
+      <p class="section-lead" data-i18n="vizLead">
+        Hover any bar, vertex, or trajectory point to inspect exact empirical figures measured by `blindfold bench` on Node.js v22.17.0 using ephemeral TCP sockets.
       </p>
 
-      <div class="table-wrap" style="margin-bottom:28px;">
-        <table>
+      <div class="viz-suite-grid">
+        <!-- Chart 1: Interactive Grouped Bar Chart -->
+        <div class="viz-card">
+          <div class="viz-card-header">
+            <div>
+              <h3 data-i18n="c1Title">Figure 1 · 5-Profile Live HTTP Benchmark Breakdown</h3>
+              <p class="viz-sub" data-i18n="c1Sub">Filter metrics or hover bars for per-profile latency, referential match, and watermark rates</p>
+            </div>
+            <div class="seg-tabs">
+              <button class="seg-btn active" data-bar-filter="all" data-i18n="fAll" type="button">All (%)</button>
+              <button class="seg-btn" data-bar-filter="detection" data-i18n="fDet" type="button">Quarantine vs UX</button>
+              <button class="seg-btn" data-bar-filter="amp" data-i18n="fAmp" type="button">Token Amp (×)</button>
+            </div>
+          </div>
+          <div id="chart-bars-host" class="svg-chart-host"></div>
+        </div>
+
+        <!-- Chart 2: Interactive 6-Axis Capability Radar Chart -->
+        <div class="viz-card">
+          <div class="viz-card-header">
+            <div>
+              <h3 data-i18n="c2Title">Figure 2 · 6-Axis Defense Capability Radar</h3>
+              <p class="viz-sub" data-i18n="c2Sub">Toggle defense architectures below to compare coverage across 6 operational dimensions</p>
+            </div>
+          </div>
+          <div id="chart-radar-host" class="svg-chart-host"></div>
+          <div id="radar-toggle-bar" class="radar-toggles"></div>
+        </div>
+      </div>
+
+      <!-- Chart 3: Full-Width Cumulative Token-Drain & PRA Trajectory Plot -->
+      <div class="viz-card">
+        <div class="viz-card-header">
+          <div>
+            <h3 data-i18n="c3Title">Figure 3 · Attacker LLM Token Budget Drain &amp; PRA Posterior Trajectory</h3>
+            <p class="viz-sub" data-i18n="c3Sub">Switch between cumulative LLM token amplification across shadow cursor pages and sequential Bayesian probability p_t</p>
+          </div>
+          <div class="seg-tabs">
+            <button class="seg-btn active" data-curve-mode="tokens" data-i18n="mTokens" type="button">Cumulative Token Drain (1× → 12.4×)</button>
+            <button class="seg-btn" data-curve-mode="pra" data-i18n="mPra" type="button">PRA Suspicion Trajectory p_t</button>
+          </div>
+        </div>
+        <div id="chart-curve-host" class="svg-chart-host"></div>
+      </div>
+
+      <!-- Summary Data Table -->
+      <div class="data-table-wrap">
+        <table class="research-table">
           <thead>
             <tr>
-              <th>Traffic Profile (Live HTTP)</th>
+              <th>Traffic Profile (8 Sessions × 5 = 40 Live Sessions)</th>
               <th>Quarantined</th>
-              <th>Human UX / Agent Data Poisoning</th>
-              <th>Cross-Route Referential Match</th>
-              <th>Forensic Watermark</th>
+              <th>Human UX / Metric Disruption</th>
+              <th>Referential Match</th>
+              <th>Watermark Proof</th>
               <th>Step / Token Amp</th>
             </tr>
           </thead>
           <tbody>
             <tr>
               <td><strong>1. Organic Human Browser</strong> (Curved kinematics + UTF-8 form)</td>
-              <td class="good">0.0%</td>
-              <td class="good">100.0% Authentic UX &amp; Order OK</td>
-              <td class="good">100.0%</td>
+              <td class="txt-emerald">0.0%</td>
+              <td class="txt-emerald">100.0% UX &amp; Order OK</td>
+              <td class="txt-emerald">100.0%</td>
               <td>N/A (Clean View)</td>
-              <td>1.00x</td>
+              <td>1.00×</td>
             </tr>
             <tr>
-              <td><strong>2. Assistive / Keyboard Human</strong> (WAI-ARIA Tab traversal)</td>
-              <td class="good">0.0%</td>
-              <td class="good">100.0% Accessible UX &amp; Order OK</td>
-              <td class="good">100.0%</td>
+              <td><strong>2. Assistive / Keyboard Human</strong> (WAI-ARIA sequential Tab)</td>
+              <td class="txt-emerald">0.0%</td>
+              <td class="txt-emerald">100.0% UX &amp; ARIA OK</td>
+              <td class="txt-emerald">100.0%</td>
               <td>N/A (Clean View)</td>
-              <td>1.00x</td>
+              <td>1.00×</td>
             </tr>
-            <tr class="highlight-row">
-              <td><strong>3. Playwright / DOM-Index Scraper</strong> (nth-child + canary)</td>
-              <td class="good">100.0%</td>
-              <td class="good">100.0% Business Metrics Disrupted</td>
-              <td class="good">100.0%</td>
-              <td class="good">100.0% Verified</td>
-              <td class="warn">2.00x</td>
+            <tr class="row-cobalt">
+              <td><strong>3. Playwright / DOM-Index Scraper</strong> (:nth-child + canary link)</td>
+              <td class="txt-cobalt">100.0%</td>
+              <td class="txt-cobalt">100.0% Metrics Disrupted</td>
+              <td class="txt-emerald">100.0%</td>
+              <td class="txt-emerald">100.0% Verified</td>
+              <td class="txt-amber">2.00×</td>
             </tr>
-            <tr class="highlight-row">
+            <tr class="row-cobalt">
               <td><strong>4. browser-use / SoM PRA Agent</strong> (z-index &gt; 2e6 + 2.1s loop)</td>
-              <td class="good">100.0%</td>
-              <td class="good">100.0% Business Metrics Disrupted</td>
-              <td class="good">100.0%</td>
-              <td class="good">100.0% Verified</td>
-              <td class="good">5.00x</td>
+              <td class="txt-cobalt">100.0%</td>
+              <td class="txt-cobalt">100.0% Metrics Disrupted</td>
+              <td class="txt-emerald">100.0%</td>
+              <td class="txt-emerald">100.0% Verified</td>
+              <td class="txt-cobalt">5.00×</td>
             </tr>
-            <tr class="highlight-row">
+            <tr class="row-cobalt">
               <td><strong>5. WebMCP Tool Discovery Agent</strong> (navigator.modelContext)</td>
-              <td class="good">100.0%</td>
-              <td class="good">100.0% Business Metrics Disrupted</td>
-              <td class="good">100.0%</td>
-              <td class="good">100.0% Verified</td>
-              <td class="good">5.00x</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>System</th>
-              <th>Human Friction</th>
-              <th>403 / Block Tip-Off</th>
-              <th>Interactive UI &amp; Form Protection</th>
-              <th>Referential JSON Shadow API</th>
-              <th>Forensic Dataset Watermark</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>Cloudflare AI Labyrinth</td>
-              <td class="good">Zero</td>
-              <td class="good">Low</td>
-              <td class="bad">No (Static crawler links only)</td>
-              <td class="bad">No</td>
-              <td class="bad">No</td>
-            </tr>
-            <tr>
-              <td>Anubis (SHA-256 PoW)</td>
-              <td class="bad">High (2–8s JS wait)</td>
-              <td class="bad">Yes (Interstitial block)</td>
-              <td class="bad">None post-PoW</td>
-              <td class="bad">No</td>
-              <td class="bad">No</td>
-            </tr>
-            <tr>
-              <td>Nepenthes</td>
-              <td class="good">Zero</td>
-              <td class="good">Low</td>
-              <td class="bad">No (Markov link spider tarpit)</td>
-              <td class="bad">No</td>
-              <td class="bad">No</td>
-            </tr>
-            <tr>
-              <td>DataDome / Legacy WAF</td>
-              <td class="warn">Medium–High (CAPTCHAs)</td>
-              <td class="bad">Yes (403 / Challenge)</td>
-              <td class="good">Yes</td>
-              <td class="bad">No (Blocks only)</td>
-              <td class="bad">No</td>
-            </tr>
-            <tr class="highlight-row">
-              <td><strong>Blindfold (v1.0.0)</strong></td>
-              <td class="good"><strong>Zero (0 CAPTCHAs)</strong></td>
-              <td class="good"><strong>Zero (200 OK Shadow)</strong></td>
-              <td class="good"><strong>Yes (Flex/Grid + AES-GCM Forms)</strong></td>
-              <td class="good"><strong>Yes (HMAC Session Seed)</strong></td>
-              <td class="good"><strong>Yes (128-bit HMAC-SHA256)</strong></td>
+              <td class="txt-cobalt">100.0%</td>
+              <td class="txt-cobalt">100.0% Metrics Disrupted</td>
+              <td class="txt-emerald">100.0%</td>
+              <td class="txt-emerald">100.0% Verified</td>
+              <td class="txt-cobalt">5.00×</td>
             </tr>
           </tbody>
         </table>
       </div>
     </section>
+
+    <!-- Section 5: Interactive 5-Stage Pipeline Explorer & 8-Case Regression Security Matrix -->
+    <section id="pipeline" class="section-block">
+      <div class="section-kicker" data-i18n="pipeKicker">SYSTEM INTERNALS &amp; ADVERSARIAL HARDENING</div>
+      <h2 class="section-heading" data-i18n="pipeHeading">5-Stage Request Pipeline Explorer &amp; 8-Case Regression Matrix</h2>
+      <p class="section-lead" data-i18n="pipeLead">
+        Select any stage in the Blindfold request lifecycle to inspect its mathematical invariants, algorithmic complexity, and source implementation, followed by all 8 hardened edge cases.
+      </p>
+
+      <div id="pipeline-stepper" class="pipeline-stepper"></div>
+      <div id="pipeline-detail" class="pipeline-detail-card"></div>
+
+      <h3 style="margin:0 0 14px;font-size:1.1rem;" data-i18n="regMatrixTitle">Adversarial Edge-Case Regression Matrix (tests/regression.test.ts · 8 / 8 Passing)</h3>
+      <div id="reg-matrix" class="reg-matrix-grid"></div>
+    </section>
+
+    <!-- Section 6: Live WebCrypto Forensic Watermark Decoder, Multi-Framework Quickstart & Citation -->
+    <section id="forensics" class="section-block" style="border-bottom:none;">
+      <div class="section-kicker" data-i18n="wmKicker">CRYPTOGRAPHIC PROVENANCE &amp; QUICKSTART</div>
+      <h2 class="section-heading" data-i18n="wmHeading">Live WebCrypto Watermark Verifier &amp; Drop-In Integration</h2>
+      <p class="section-lead" data-i18n="wmLead">
+        Verify HMAC-SHA256 embedded forensic watermarks (*_bfwm_*) directly in your browser via WebCrypto, or copy a drop-in configuration for CLI Proxy, Express, Next.js, or pure Node.js HTTP.
+      </p>
+
+      <div class="wm-layout" style="margin-bottom:44px;">
+        <div>
+          <textarea id="wm-textarea" class="wm-editor" spellcheck="false" aria-label="Leaked JSON Payload"></textarea>
+          <div class="wm-controls">
+            <input id="wm-secret-key" class="wm-key-input" type="text" value="blindfold-prod-secret-2026" aria-label="Master Secret Key">
+            <button id="btn-wm-fresh" class="btn" data-i18n="btnWmFresh" type="button">Generate Leaked Sample</button>
+            <button id="btn-wm-corrupt" class="btn" data-i18n="btnWmTamper" type="button">Tamper 1 Byte</button>
+            <button id="btn-wm-check" class="btn btn-cobalt" data-i18n="btnWmVerify" type="button">Verify HMAC</button>
+          </div>
+        </div>
+        <div id="wm-proof-panel" class="wm-proof-box"></div>
+      </div>
+
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px;">
+        <h3 style="margin:0;font-size:1.12rem;" data-i18n="qsHeading">Multi-Framework Quickstart</h3>
+        <div class="seg-tabs">
+          <button class="seg-btn active" data-qs-key="cli" type="button">CLI Reverse Proxy</button>
+          <button class="seg-btn" data-qs-key="express" type="button">Express Middleware</button>
+          <button class="seg-btn" data-qs-key="nextjs" type="button">Next.js Custom Server</button>
+          <button class="seg-btn" data-qs-key="nodehttp" type="button">Pure Node.js HTTP</button>
+        </div>
+      </div>
+      <pre id="qs-code-box" class="code-surface"></pre>
+
+      <!-- Academic / Engineering BibTeX Citation -->
+      <div class="citation-box">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+          <span style="font-family:var(--font-mono);font-size:0.78rem;font-weight:700;color:var(--accent-cobalt);">BIBTEX CITATION</span>
+          <button id="btn-copy-bib" class="btn btn-mono" type="button" style="padding:4px 10px;">Copy BibTeX</button>
+        </div>
+        <pre id="bibtex-block" class="code-surface">@software{blindfold2026,
+  author  = {xingchenyd},
+  title   = {Blindfold: Zero-Friction Visual-DOM Structural Divergence and Session-Consistent Shadow-View Middleware},
+  year    = {2026},
+  url     = {https://github.com/xingchenyd/blindfold},
+  version = {1.0.0}
+}</pre>
+      </div>
+    </section>
   </main>
 
-  <footer>
-    <div class="container">
-      Blindfold v1.0.0 · MIT License · Built with Pure Node.js 22 Built-Ins (Zero Runtime Dependencies) ·
-      <a href="https://github.com/xingchenyd/blindfold" target="_blank" rel="noopener">github.com/xingchenyd/blindfold</a>
+  <footer class="container site-footer">
+    <div>Blindfold v1.0.0 · MIT License · Pure Node.js 22 Built-Ins (0 Runtime Dependencies)</div>
+    <div>
+      <a href="https://github.com/xingchenyd/blindfold" target="_blank" rel="noopener">GitHub Repository</a> ·
+      <a href="https://github.com/xingchenyd/blindfold/blob/main/docs/ARCHITECTURE.md" target="_blank" rel="noopener">Architecture Spec</a> ·
+      <a href="https://github.com/xingchenyd/blindfold/blob/main/docs/TEST_REPORT.md" target="_blank" rel="noopener">Audit &amp; Benchmark Report</a>
     </div>
   </footer>
 
