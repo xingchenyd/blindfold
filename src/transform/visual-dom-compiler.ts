@@ -370,20 +370,19 @@ function buildAst(tokens: HtmlToken[]): AstNode[] {
 
   for (const token of tokens) {
     if (token.type === 'open-tag') {
-      if (token.selfClosing) {
-        currentChildren().push({ kind: 'leaf', token });
-      } else {
-        const el: Extract<AstNode, { kind: 'element' }> = {
-          kind: 'element',
-          tagName: token.tagName,
-          attributes: token.attributes.map((a) => ({ ...a })),
-          openRaw: token.raw,
-          selfClosing: false,
-          modifiedOpen: false,
-          children: [],
-          closeRaw: '',
-        };
-        currentChildren().push(el);
+      const explicitSlash = token.raw.trimEnd().endsWith('/>');
+      const el: Extract<AstNode, { kind: 'element' }> = {
+        kind: 'element',
+        tagName: token.tagName,
+        attributes: token.attributes.map((a) => ({ ...a })),
+        openRaw: token.raw,
+        selfClosing: token.selfClosing && explicitSlash,
+        modifiedOpen: false,
+        children: [],
+        closeRaw: '',
+      };
+      currentChildren().push(el);
+      if (!token.selfClosing) {
         stack.push(el);
       }
       continue;
@@ -424,7 +423,9 @@ function serializeAst(nodes: AstNode[]): string {
         chunks.push(node.rawOverride ?? node.token.raw);
       } else {
         if (node.modifiedOpen) {
-          chunks.push(serializeOpenTag(node.tagName, node.attributes, node.selfClosing));
+          chunks.push(
+            serializeOpenTag(node.tagName, node.attributes, node.selfClosing, node.selfClosing)
+          );
         } else {
           chunks.push(node.openRaw);
         }

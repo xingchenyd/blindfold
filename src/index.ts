@@ -49,4 +49,10 @@ export {
   type ProfileResult,
   type RunBenchmarkOptions,
 } from './bench/benchmark';
-export { CANONICAL_PRODUCTS, createTargetApp } from './bench/target-app';
+export {
+  CANONICAL_PRODUCTS,
+  createTargetApp,
+  type ProductEntity,
+  type RecordedOrder,
+  type TargetAppInstance,
+} from './bench/target-app';

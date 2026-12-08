@@ -648,6 +648,12 @@ function installResponseInterceptor(
       shouldBuffer = inspectTransformability();
     }
     const callback = typeof encodingOrCb === 'function' ? encodingOrCb : cb;
+
+    // Restore original ServerResponse methods before final flush so Node's _implicitHeader works natively
+    res.writeHead = origWriteHead;
+    res.write = origWrite;
+    res.end = origEnd;
+
     if (!shouldBuffer) {
       if (pendingStatus !== null && !res.headersSent) {
         origWriteHead(pendingStatus, pendingHeaders as http.OutgoingHttpHeaders);
@@ -683,8 +689,8 @@ function installResponseInterceptor(
     res.removeHeader('content-encoding');
     res.removeHeader('etag');
     res.setHeader('content-length', String(outBuf.byteLength));
-    if (pendingStatus !== null && !res.headersSent) {
-      origWriteHead(pendingStatus);
+    if (!res.headersSent) {
+      origWriteHead(pendingStatus ?? res.statusCode);
     }
     return origEnd(outBuf, callback);
   }) as typeof res.end;
