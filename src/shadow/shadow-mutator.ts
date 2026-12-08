@@ -24,13 +24,14 @@ const IDENTITY_KEYS = [
   'sku',
   'uuid',
   'slug',
-  'code',
   'productId',
   'product_id',
   'itemId',
   'item_id',
   'userId',
   'user_id',
+  'accountId',
+  'account_id',
 ];
 
 const IMMUTABLE_NUMERIC_KEY_RE =
@@ -91,6 +92,7 @@ export class ShadowViewMutator {
     const seed = this.deriveSessionSeed(sessionId);
     let mutatedFieldCount = 0;
     const injectedWatermarkTokens: string[] = [];
+    const seenObjects = new WeakSet<object>();
 
     const mutateNode = (
       node: unknown,
@@ -102,12 +104,21 @@ export class ShadowViewMutator {
         return node;
       }
 
+      if (node instanceof Date) {
+        return node.toISOString();
+      }
+
       if (Array.isArray(node)) {
+        if (seenObjects.has(node)) return [];
+        seenObjects.add(node);
         const mapped = node.map((item) => mutateNode(item, entityAnchor, schemaPath, depth + 1));
+        seenObjects.delete(node);
         return mapped;
       }
 
       if (typeof node === 'object') {
+        if (seenObjects.has(node)) return {};
+        seenObjects.add(node);
         const record = node as Record<string, unknown>;
         const detectedId = extractEntityAnchor(record);
         const activeAnchor = detectedId
@@ -134,6 +145,7 @@ export class ShadowViewMutator {
             out[key] = val;
           }
         }
+        seenObjects.delete(node);
         return out;
       }
 

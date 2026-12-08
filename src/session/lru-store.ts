@@ -94,7 +94,8 @@ export class SessionStore {
         } catch {
           decoded = rawVal;
         }
-        return this.verifySignedCookie(decoded);
+        const verified = this.verifySignedCookie(decoded);
+        if (verified) return verified;
       }
     }
     return null;

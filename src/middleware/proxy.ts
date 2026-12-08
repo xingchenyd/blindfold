@@ -667,8 +667,10 @@ function installResponseInterceptor(
     }
 
     const rawBuf = Buffer.concat(chunks);
+    const contentEnc = String(res.getHeader('content-encoding') ?? '').toLowerCase();
+    const decodedBuf = decompressIfEncoded(rawBuf, contentEnc);
     const ct = String(res.getHeader('content-type') ?? '').toLowerCase();
-    let bodyStr = rawBuf.toString('utf8');
+    let bodyStr = decodedBuf.toString('utf8');
 
     if (ct.includes('text/html')) {
       bodyStr = runtime.compiler.compile(bodyStr, session.sessionId).html;
@@ -698,25 +700,32 @@ function installResponseInterceptor(
 
 export function decompressIfEncoded(buf: Buffer, contentEncoding: string): Buffer {
   if (!contentEncoding || buf.byteLength === 0) return buf;
-  const enc = contentEncoding.trim().toLowerCase();
-  try {
-    if (enc === 'gzip' || enc === 'x-gzip') {
-      return zlib.gunzipSync(buf);
-    }
-    if (enc === 'br') {
-      return zlib.brotliDecompressSync(buf);
-    }
-    if (enc === 'deflate') {
-      try {
-        return zlib.inflateSync(buf);
-      } catch {
-        return zlib.inflateRawSync(buf);
+  // RFC 9110 §8.4: stacked Content-Encoding values are decoded in reverse application order
+  const layers = contentEncoding
+    .split(',')
+    .map((s) => s.trim().toLowerCase())
+    .filter((s) => s.length > 0 && s !== 'identity');
+
+  let current = buf;
+  for (let i = layers.length - 1; i >= 0; i--) {
+    const enc = layers[i];
+    try {
+      if (enc === 'gzip' || enc === 'x-gzip') {
+        current = zlib.gunzipSync(current);
+      } else if (enc === 'br') {
+        current = zlib.brotliDecompressSync(current);
+      } else if (enc === 'deflate') {
+        try {
+          current = zlib.inflateSync(current);
+        } catch {
+          current = zlib.inflateRawSync(current);
+        }
       }
+    } catch {
+      return current;
     }
-  } catch {
-    return buf;
   }
-  return buf;
+  return current;
 }
 
 async function maybeApplyTarpitDelay(

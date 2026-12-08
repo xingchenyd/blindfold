@@ -204,7 +204,14 @@ function findMatchingRawCloseTag(
 
     const afterCloseIdx = nextClose + closeNeedle.length;
     const afterCh = lowerHtml[afterCloseIdx];
-    if (afterCh === '>' || afterCh === ' ' || afterCh === '\t' || afterCh === '\n' || afterCh === '\r') {
+    if (
+      afterCh === '>' ||
+      afterCh === '/' ||
+      afterCh === ' ' ||
+      afterCh === '\t' ||
+      afterCh === '\n' ||
+      afterCh === '\r'
+    ) {
       const closeGt = html.indexOf('>', afterCloseIdx);
       if (closeGt === -1) return -1;
       depth--;
