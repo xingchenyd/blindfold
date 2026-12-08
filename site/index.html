@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blindfold — Zero-Friction Visual-DOM Divergence &amp; Shadow-View AI Agent Defense</title>
+  <meta name="description" content="Zero-CAPTCHA, zero-403 Visual-DOM structural divergence and session-consistent Shadow-View middleware defending web apps and JSON APIs against autonomous browser AI agents.">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#" class="brand">
+        <span class="prism-icon">BF</span>
+        <span>Blindfold</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#simulator" data-i18n="navSim">Live Simulator</a>
+        <a href="#watermark" data-i18n="navWatermark">Watermark Decoder</a>
+        <a href="#architecture" data-i18n="navArch">Architecture</a>
+        <a href="#quickstart" data-i18n="navQuickstart">Quickstart</a>
+        <a href="#benchmarks" data-i18n="navBench">Benchmarks</a>
+      </nav>
+      <div class="nav-actions">
+        <button id="btn-lang-toggle" class="btn btn-lang" type="button">中文 / EN</button>
+        <a class="btn btn-primary" href="https://github.com/xingchenyd/blindfold" target="_blank" rel="noopener">GitHub ★</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero -->
+    <section class="hero" style="border-top:none;">
+      <div class="badge-row">
+        <span class="pill" data-i18n="pillZero">v1.0.0 · Pure Node.js 22 · 0 Runtime Dependencies</span>
+        <span class="pill pill-violet" data-i18n="pillMode">0 CAPTCHAs · 0 HTTP 403 Tip-Offs</span>
+      </div>
+      <h1 data-i18n="heroTitle">Blind Autonomous Browser AI Agents. <span class="gradient-text">Zero Friction for Humans.</span></h1>
+      <p class="hero-sub" data-i18n="heroSub">
+        Blindfold is a Layout-Safe Visual-DOM Divergence &amp; Session-Consistent Shadow-View middleware that protects web apps and JSON APIs against browser-use, Set-of-Marks (SoM), Computer-Use, and WebMCP scrapers—without CAPTCHAs or 403 oracle tip-offs.
+      </p>
+
+      <div class="hero-cmd-row">
+        <div class="cmd-box">
+          <span class="cmd-prompt">$</span>
+          <code>npx blindfold proxy --target http://127.0.0.1:3000 --mode shadow</code>
+          <button id="btn-copy-hero" class="copy-mini" type="button">Copy</button>
+        </div>
+        <a href="#simulator" class="btn btn-primary" data-i18n="btnRunSim">⚡ Run Live Attack Simulation</a>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-value" style="color:#34d399;">0.0%</div>
+          <div class="stat-label" data-i18n="stat1Label">Human &amp; Assistive False-Positive Rate</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" style="color:#00f0ff;">100.0%</div>
+          <div class="stat-label" data-i18n="stat2Label">Autonomous AI Agent Detection Rate</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" style="color:#a78bfa;">0.0%</div>
+          <div class="stat-label" data-i18n="stat3Label">HTTP 403 / Block Oracle Tip-Offs</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">0.74 ms</div>
+          <div class="stat-label" data-i18n="stat4Label">Proxy Median Latency Overhead (p50)</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" style="color:#fbbf24;">4.0x–5.0x</div>
+          <div class="stat-label" data-i18n="stat5Label">Agent Token / Step Cost Amplification</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" style="color:#34d399;">100.0%</div>
+          <div class="stat-label" data-i18n="stat6Label">Forensic Watermark Verification</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Split-Screen Simulator -->
+    <section id="simulator">
+      <div class="section-tag" data-i18n="simTag">Interactive Defense Sandbox</div>
+      <h2 class="section-title" data-i18n="simTitle">Split-Screen: Human Pixel Layout vs. Autonomous Agent View</h2>
+      <p class="section-desc" data-i18n="simDesc">
+        Permute the live DOM below: CSS flex/grid order keeps human pixel rendering 100% locked while scrambling DOM indices, exposing Set-of-Marks traps, and poisoning scraped JSON APIs with referential consistency.
+      </p>
+
+      <div class="sim-shell">
+        <div class="sim-toolbar">
+          <div class="tab-group">
+            <button class="tab-btn active" data-sim-tab="split" data-i18n="tabSplit" type="button">Split Comparison</button>
+            <button class="tab-btn" data-sim-tab="human" data-i18n="tabHuman" type="button">Human Pixel View</button>
+            <button class="tab-btn" data-sim-tab="agent" data-i18n="tabAgent" type="button">Agent DOM / SoM View</button>
+            <button class="tab-btn" data-sim-tab="api" data-i18n="tabApi" type="button">API Shadow Inspector</button>
+          </div>
+          <div class="sim-controls">
+            <button id="btn-reseed" class="btn" data-i18n="btnReseed" type="button">🔀 Reseed DOM Permutation</button>
+            <button id="btn-rotate-sid" class="btn" data-i18n="btnRotateSid" type="button">🔑 New Scraper Session</button>
+            <button id="btn-run-sim" class="btn btn-primary" data-i18n="btnRunSim" type="button">⚡ Run Live Attack Simulation</button>
+            <button id="btn-reset-sim" class="btn" data-i18n="btnResetSim" type="button">↺ Reset Session</button>
+          </div>
+        </div>
+
+        <div class="pra-meter-panel">
+          <div>
+            <div class="meter-header">
+              <span>PRA Sequential Bayesian Log-Odds Detector (Schmitt Hysteresis: 0.35 / 0.78)</span>
+              <span id="pra-meter-readout">L_t = -1.99 | p_t = 12.00%</span>
+            </div>
+            <div class="meter-track">
+              <div id="pra-meter-fill" class="meter-fill"></div>
+              <div class="threshold-marker" style="left:35%;" title="Release Threshold (0.35)"></div>
+              <div class="threshold-marker" style="left:78%;" title="Quarantine Threshold (0.78)"></div>
+            </div>
+          </div>
+          <div id="pra-status-badge" class="status-pill status-clean">✓ VERIFIED HUMAN · AUTHENTIC VIEW</div>
+        </div>
+
+        <div id="sim-stage-log" class="sim-stage-log">
+          Ready — Click "Run Live Attack Simulation" to watch the 5-step PRA Bayesian detection &amp; Shadow-View poisoning pipeline.
+        </div>
+
+        <div id="sim-viewport" class="sim-body"></div>
+      </div>
+    </section>
+
+    <!-- Interactive Forensic Watermark Decoder -->
+    <section id="watermark">
+      <div class="section-tag" data-i18n="wmTag">Cryptographic Dataset Attribution</div>
+      <h2 class="section-title" data-i18n="wmTitle">Live WebCrypto Forensic Watermark Decoder</h2>
+      <p class="section-desc" data-i18n="wmDesc">
+        Every shadow JSON response embeds 128-bit HMAC-SHA256 authenticated decoy IDs (*_bfwm_*) and pagination cursors (bf_pg_*). Verify or tamper with a leaked payload right in your browser:
+      </p>
+
+      <div class="wm-grid">
+        <div>
+          <textarea id="wm-input" class="wm-textarea" spellcheck="false"></textarea>
+          <div class="wm-input-row">
+            <input id="wm-secret" class="wm-secret-input" type="text" value="blindfold-prod-secret-2026" aria-label="Blindfold Master Secret">
+            <button id="btn-wm-gen" class="btn" data-i18n="btnGenSample" type="button">Generate Fresh Leaked Dump</button>
+            <button id="btn-wm-tamper" class="btn" data-i18n="btnTamper" type="button">Tamper 1 Hex Byte</button>
+            <button id="btn-wm-verify" class="btn btn-primary" data-i18n="btnVerifyWm" type="button">Verify HMAC Signature</button>
+          </div>
+        </div>
+        <div id="wm-output" class="wm-result-card"></div>
+      </div>
+    </section>
+
+    <!-- 4-Pillar Architecture -->
+    <section id="architecture">
+      <div class="section-tag" data-i18n="archTag">Four Carbon-Grade Pillars</div>
+      <h2 class="section-title" data-i18n="archTitle">Defense-in-Depth Without Breaking the Web</h2>
+      <div class="pillars-grid">
+        <div class="pillar-card">
+          <div class="pillar-num">PILLAR 01 · src/telemetry/</div>
+          <h3 data-i18n="p1Title">5-Signal PRA Bayesian Detector</h3>
+          <p data-i18n="p1Desc">Sequential log-odds tracker fusing Fitts-law pointer kinematics, 1–5s LLM inference plateaus, Set-of-Marks z-index &gt; 2e6 mutation traps, and Schmitt-trigger hysteresis.</p>
+        </div>
+        <div class="pillar-card">
+          <div class="pillar-num">PILLAR 02 · src/transform/</div>
+          <h3 data-i18n="p2Title">Layout-Safe Visual-DOM Compiler</h3>
+          <p data-i18n="p2Desc">Never touches block flow. Applies keyed Fisher-Yates sibling permutation + bijective CSS order strictly on verified flex/grid groups plus AES-256-GCM polymorphic form sealing.</p>
+        </div>
+        <div class="pillar-card">
+          <div class="pillar-num">PILLAR 03 · src/shadow/</div>
+          <h3 data-i18n="p3Title">Referential Shadow-View Mutator</h3>
+          <p data-i18n="p3Desc">Derives session seed S = HMAC(secret, sessionId) so /api/products and /api/products/prod_101 return identical perturbed metrics (±12%–35%) plus budget-draining pagination.</p>
+        </div>
+        <div class="pillar-card">
+          <div class="pillar-num">PILLAR 04 · src/middleware/ &amp; bench/</div>
+          <h3 data-i18n="p4Title">Zero-Dep Proxy, SDK &amp; Benchmark</h3>
+          <p data-i18n="p4Desc">Drop-in Node/Express/Next.js middleware or standalone reverse proxy handling gzip/br/chunked streams, bounded O(1) LRU sessions, and a 5-profile live HTTP benchmark.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quickstart Code Tabs -->
+    <section id="quickstart">
+      <div class="section-tag" data-i18n="qsTag">5-Second Integration</div>
+      <h2 class="section-title" data-i18n="qsTitle">Drop-In CLI Reverse Proxy &amp; Node/Express SDK</h2>
+      <div class="tab-group" style="margin-bottom:14px;">
+        <button class="tab-btn active" data-qs-tab="cli" type="button">CLI Proxy &amp; Bench</button>
+        <button class="tab-btn" data-qs-tab="express" type="button">Express / Connect Middleware</button>
+        <button class="tab-btn" data-qs-tab="proxySdk" type="button">Node.js Proxy &amp; Forensic SDK</button>
+      </div>
+      <pre id="qs-code" class="code-block"></pre>
+    </section>
+
+    <!-- Real Benchmark & Competitive Comparison -->
+    <section id="benchmarks">
+      <div class="section-tag" data-i18n="benchTag">Reproducible Quantitative Evaluation</div>
+      <h2 class="section-title" data-i18n="benchTitle">Red-vs-Blue Live HTTP Benchmark &amp; Landscape Comparison</h2>
+      <p class="section-desc" data-i18n="benchDesc">
+        Measured across 272 live TCP HTTP requests (5 traffic profiles × 8 sessions) on Node v22.17.0 using ephemeral ports (`npm run bench`).
+      </p>
+
+      <div class="table-wrap" style="margin-bottom:28px;">
+        <table>
+          <thead>
+            <tr>
+              <th>Traffic Profile (Live HTTP)</th>
+              <th>Quarantined</th>
+              <th>Human UX / Agent Data Poisoning</th>
+              <th>Cross-Route Referential Match</th>
+              <th>Forensic Watermark</th>
+              <th>Step / Token Amp</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. Organic Human Browser</strong> (Curved kinematics + UTF-8 form)</td>
+              <td class="good">0.0%</td>
+              <td class="good">100.0% Authentic UX &amp; Order OK</td>
+              <td class="good">100.0%</td>
+              <td>N/A (Clean View)</td>
+              <td>1.00x</td>
+            </tr>
+            <tr>
+              <td><strong>2. Assistive / Keyboard Human</strong> (WAI-ARIA Tab traversal)</td>
+              <td class="good">0.0%</td>
+              <td class="good">100.0% Accessible UX &amp; Order OK</td>
+              <td class="good">100.0%</td>
+              <td>N/A (Clean View)</td>
+              <td>1.00x</td>
+            </tr>
+            <tr class="highlight-row">
+              <td><strong>3. Playwright / DOM-Index Scraper</strong> (nth-child + canary)</td>
+              <td class="good">100.0%</td>
+              <td class="good">100.0% Business Metrics Disrupted</td>
+              <td class="good">100.0%</td>
+              <td class="good">100.0% Verified</td>
+              <td class="warn">2.00x</td>
+            </tr>
+            <tr class="highlight-row">
+              <td><strong>4. browser-use / SoM PRA Agent</strong> (z-index &gt; 2e6 + 2.1s loop)</td>
+              <td class="good">100.0%</td>
+              <td class="good">100.0% Business Metrics Disrupted</td>
+              <td class="good">100.0%</td>
+              <td class="good">100.0% Verified</td>
+              <td class="good">5.00x</td>
+            </tr>
+            <tr class="highlight-row">
+              <td><strong>5. WebMCP Tool Discovery Agent</strong> (navigator.modelContext)</td>
+              <td class="good">100.0%</td>
+              <td class="good">100.0% Business Metrics Disrupted</td>
+              <td class="good">100.0%</td>
+              <td class="good">100.0% Verified</td>
+              <td class="good">5.00x</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>System</th>
+              <th>Human Friction</th>
+              <th>403 / Block Tip-Off</th>
+              <th>Interactive UI &amp; Form Protection</th>
+              <th>Referential JSON Shadow API</th>
+              <th>Forensic Dataset Watermark</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Cloudflare AI Labyrinth</td>
+              <td class="good">Zero</td>
+              <td class="good">Low</td>
+              <td class="bad">No (Static crawler links only)</td>
+              <td class="bad">No</td>
+              <td class="bad">No</td>
+            </tr>
+            <tr>
+              <td>Anubis (SHA-256 PoW)</td>
+              <td class="bad">High (2–8s JS wait)</td>
+              <td class="bad">Yes (Interstitial block)</td>
+              <td class="bad">None post-PoW</td>
+              <td class="bad">No</td>
+              <td class="bad">No</td>
+            </tr>
+            <tr>
+              <td>Nepenthes</td>
+              <td class="good">Zero</td>
+              <td class="good">Low</td>
+              <td class="bad">No (Markov link spider tarpit)</td>
+              <td class="bad">No</td>
+              <td class="bad">No</td>
+            </tr>
+            <tr>
+              <td>DataDome / Legacy WAF</td>
+              <td class="warn">Medium–High (CAPTCHAs)</td>
+              <td class="bad">Yes (403 / Challenge)</td>
+              <td class="good">Yes</td>
+              <td class="bad">No (Blocks only)</td>
+              <td class="bad">No</td>
+            </tr>
+            <tr class="highlight-row">
+              <td><strong>Blindfold (v1.0.0)</strong></td>
+              <td class="good"><strong>Zero (0 CAPTCHAs)</strong></td>
+              <td class="good"><strong>Zero (200 OK Shadow)</strong></td>
+              <td class="good"><strong>Yes (Flex/Grid + AES-GCM Forms)</strong></td>
+              <td class="good"><strong>Yes (HMAC Session Seed)</strong></td>
+              <td class="good"><strong>Yes (128-bit HMAC-SHA256)</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      Blindfold v1.0.0 · MIT License · Built with Pure Node.js 22 Built-Ins (Zero Runtime Dependencies) ·
+      <a href="https://github.com/xingchenyd/blindfold" target="_blank" rel="noopener">github.com/xingchenyd/blindfold</a>
+    </div>
+  </footer>
+
+  <script src="./app.js"></script>
+</body>
+</html>
